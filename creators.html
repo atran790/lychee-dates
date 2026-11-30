@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Creator Partnership Agreement - Lychee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root { --cream: #FFF8EC; --paper: #FFFFFF; --ink: #2B2118; --muted: #6E6257; --line: #E9DFCF; --honey: #F8B226; --honey-ink: #8A5A00; --ok: #2E6B3F; --bad: #A33A2B; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--ink); font-family: "Source Serif 4", Georgia, serif; font-size: 17px; line-height: 1.65; padding: 32px 16px 80px; }
+.wrap { max-width: 720px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); margin-bottom: 28px; }
+.brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.03em; }
+.brand span { background: var(--honey); border-radius: 10px; padding: 0 10px 2px; }
+.company { font-size: 14px; color: var(--muted); text-align: right; }
+h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 8px; }
+.meta { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+.parties { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; font-size: 16px; }
+.parties b { font-weight: 600; }
+.doc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px 28px 20px; }
+.doc h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 19px; margin: 26px 0 8px; }
+.doc h2:first-child { margin-top: 0; }
+.doc p { margin-bottom: 12px; }
+.doc ul { margin: 0 0 12px 22px; }
+.doc li { margin-bottom: 6px; }
+.doc strong { font-weight: 600; }
+.sign { margin-top: 28px; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 24px 28px; }
+.sign h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 22px; margin-bottom: 4px; }
+.sign .hint { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+label { display: block; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+input[type=text], input[type=email] { width: 100%; font: inherit; font-size: 17px; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.sigline { margin-top: 10px; min-height: 52px; border-bottom: 1.5px solid var(--ink); font-style: italic; font-size: 30px; line-height: 1.6; padding: 0 4px; color: var(--ink); overflow-wrap: anywhere; }
+.siglabel { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.agree { display: flex; gap: 12px; align-items: flex-start; margin: 20px 0 18px; font-size: 16px; }
+.agree input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--ink); flex: none; }
+button { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 18px; width: 100%; padding: 15px; border: 0; border-radius: 12px; background: var(--honey); color: var(--ink); cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.secondary { background: transparent; border: 1.5px solid var(--ink); font-size: 16px; padding: 12px; margin-top: 12px; }
+.error { color: var(--bad); font-size: 15px; margin-top: 12px; min-height: 1.2em; }
+.signed { border-color: var(--ok); }
+.signed h2 { color: var(--ok); }
+.record { font-size: 15px; color: var(--muted); margin-top: 14px; }
+.record div { margin-bottom: 4px; }
+.notice { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-top: 24px; }
+footer { margin-top: 32px; font-size: 13px; color: var(--muted); text-align: center; }
+[hidden] { display: none !important; }
+@media print {
+  body { background: #fff; padding: 0; font-size: 12pt; }
+  .doc, .parties, .sign { border: 1px solid #999; }
+  button, .no-print { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span>lychee</span></div>
+    <div class="company">Pomegranate Planning, LLC<br>renee@withlychee.com</div>
+  </header>
+
+  <h1>Creator Partnership Agreement</h1>
+  <p class="meta" id="meta">Loading…</p>
+  <div class="parties" id="parties" hidden></div>
+
+  <article class="doc" id="doc" aria-live="polite"></article>
+
+  <section class="sign" id="sign" hidden>
+    <h2>Sign</h2>
+    <p class="hint">Type your full legal name. That's your signature.</p>
+    <form id="form" novalidate>
+      <label for="name">Full legal name</label>
+      <input type="text" id="name" autocomplete="name" maxlength="100" required>
+      <div class="sigline" id="sigline" aria-hidden="true"></div>
+      <div class="siglabel">Signature</div>
+      <label for="paypal">PayPal email for payouts</label>
+      <input type="email" id="paypal" autocomplete="email" maxlength="254" required>
+      <label for="iphone">Your iPhone model</label>
+      <input type="text" id="iphone" placeholder="For example, iPhone 16 Pro" maxlength="60" required>
+      <div class="agree">
+        <input type="checkbox" id="agree">
+        <label for="agree" style="margin:0;font-family:inherit;font-weight:400;font-size:16px">I've read this agreement, I agree to it, and I agree to sign it electronically.</label>
+      </div>
+      <button type="submit" id="submit" disabled>Sign agreement</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="sign signed" id="done" hidden>
+    <h2>Signed</h2>
+    <p id="doneText"></p>
+    <div class="record" id="record"></div>
+    <button type="button" class="secondary" id="save">Save a copy</button>
+  </section>
+
+  <div class="notice" id="notice" hidden></div>
+  <footer>Lychee: Date Planner is made by Pomegranate Planning, LLC.</footer>
+</div>
+<script>
+"use strict";
+var API = "https://bkjwtimuniyogsnaavrq.supabase.co/functions/v1/creators";
+var token = new URLSearchParams(location.search).get("t") || "";
+var version = null;
+function el(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function inline(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); }
+function render(text) {
+  var html = "", list = false;
+  text.split("\n").forEach(function (line) {
+    if (line.indexOf("- ") === 0) { if (!list) { html += "<ul>"; list = true; } html += "<li>" + inline(line.slice(2)) + "</li>"; return; }
+    if (list) { html += "</ul>"; list = false; }
+    if (line.indexOf("## ") === 0) html += "<h2>" + inline(line.slice(3)) + "</h2>";
+    else if (line.trim()) html += "<p>" + inline(line) + "</p>";
+  });
+  return html + (list ? "</ul>" : "");
+}
+function when(iso) { return new Date(iso).toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" }); }
+function notice(text) { el("notice").textContent = text; el("notice").hidden = false; }
+function showSigned(r) {
+  el("sign").hidden = true; el("done").hidden = false;
+  el("doneText").textContent = (r.name ? r.name + " signed" : "Signed") + " on " + when(r.signedAt) + ". Thank you, and welcome to lychee.";
+  var rec = el("record"); rec.innerHTML = "";
+  [["Agreement", "Version " + r.version], ["Signed", when(r.signedAt)], r.termsSha256 ? ["Reference", r.termsSha256.slice(0, 16)] : null]
+    .filter(Boolean).forEach(function (p) { var d = document.createElement("div"); d.textContent = p[0] + ": " + p[1]; rec.appendChild(d); });
+}
+function valid() {
+  return el("name").value.trim().length >= 2 && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(el("paypal").value.trim())
+    && el("iphone").value.trim().length >= 2 && el("agree").checked;
+}
+["name", "paypal", "iphone", "agree"].forEach(function (id) {
+  el(id).addEventListener("input", function () { el("submit").disabled = !valid(); el("sigline").textContent = el("name").value; });
+  el(id).addEventListener("change", function () { el("submit").disabled = !valid(); });
+});
+el("save").addEventListener("click", function () { window.print(); });
+el("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!valid()) return;
+  el("submit").disabled = true; el("submit").textContent = "Signing…"; el("error").textContent = "";
+  fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+    t: token, name: el("name").value, paypal: el("paypal").value, iphone: el("iphone").value, agree: el("agree").checked, version: version }) })
+    .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
+    .then(function (res) {
+      if (res.status === 200) { showSigned(res.body); return; }
+      var why = { name: "Check your name.", paypal: "Check your PayPal email.", iphone: "Add your iPhone model.", agree: "Tick the box to agree.",
+        signed: "This agreement is already signed.", version: "This page is out of date. Reload it and sign again.", link: "This link isn't valid." }[res.body.error];
+      el("error").textContent = why || "That didn't go through. Try again, or email renee@withlychee.com.";
+      el("submit").textContent = "Sign agreement"; el("submit").disabled = !valid();
+    })
+    .catch(function () { el("error").textContent = "Couldn't reach lychee. Check your connection and try again."; el("submit").textContent = "Sign agreement"; el("submit").disabled = !valid(); });
+});
+fetch(API + (token ? "?t=" + encodeURIComponent(token) : ""))
+  .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
+  .then(function (res) {
+    if (res.status !== 200) { el("meta").textContent = ""; notice("This signing link isn't valid. Email renee@withlychee.com for a new one."); return; }
+    var b = res.body; version = b.version;
+    el("meta").textContent = "Version " + b.version + ", effective December 1, 2026";
+    el("doc").innerHTML = render(b.terms);
+    if (!token) { notice("Your personal signing link comes by email from renee@withlychee.com."); return; }
+    el("parties").hidden = false;
+    el("parties").innerHTML = "Between <b>Pomegranate Planning, LLC</b> (lychee) and <b>" + esc(b.name || "you") + "</b> (" + esc(b.handle) + ").";
+    if (b.signedAt) { showSigned({ name: b.name, signedAt: b.signedAt, version: b.version }); return; }
+    el("sign").hidden = false;
+  })
+  .catch(function () { el("meta").textContent = ""; notice("Couldn't load the agreement. Check your connection and reload the page."); });
+</script>
+</body>
+</html>
