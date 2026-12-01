@@ -44,7 +44,7 @@ a { color: inherit; }
 .hero .text { grid-area: text; align-self: end; }
 .hero .pick { grid-area: pick; align-self: start; }
 .hero .demo { grid-area: demo; }
-.hero h1 { font-size: clamp(58px, 8.4vw, 136px); font-weight: 800; font-variation-settings: "wdth" 78; line-height: .88; letter-spacing: -.04em; text-wrap: balance; }
+.hero h1 { font-family: var(--serif); font-size: clamp(54px, 7vw, 112px); font-weight: 400; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
 .hero .lede { font-size: var(--s3); line-height: 1.3; margin-top: 26px; max-width: 30ch; }
 .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 30px; }
 .btn.big { background: var(--honey); color: var(--ink); padding: 16px 26px; font-size: 19px; }
@@ -205,14 +205,14 @@ a { color: inherit; }
 .how .field:nth-child(2) { background: var(--pink); color: var(--ink); }
 .how .field:nth-child(3) { background: var(--cream); color: var(--ink); }
 .how .field:nth-child(4) { background: var(--plum); color: var(--cream); }
-.how h2 { font-size: var(--s2); font-weight: 800; line-height: .95; letter-spacing: -.03em; font-variation-settings: "wdth" 85; min-height: 2.1em; }
+.how h2 { font-family: var(--serif); font-size: clamp(30px, 3vw, 46px); font-weight: 400; line-height: 1.08; letter-spacing: -.015em; min-height: 2.2em; }
 .how .shot { width: min(100%, 250px); align-self: center; border-radius: 26px; padding: 6px; background: #0B0716; transition: transform .25s var(--ease); }
 .how .field:hover .shot { transform: translateY(-6px); }
 .how .shot img { width: 100%; height: auto; border-radius: 20px; }
 .how p { font-size: var(--s3); font-weight: 700; line-height: 1.15; max-width: 14ch; }
 
 .about { background: var(--cream); color: var(--ink); padding: clamp(96px, 12vw, 200px) var(--m); }
-.about h2 { font-size: var(--s2); font-weight: 800; line-height: .95; letter-spacing: -.03em; font-variation-settings: "wdth" 85; margin-bottom: 40px; max-width: 16ch; }
+.about h2 { font-family: var(--serif); font-size: clamp(30px, 3vw, 46px); font-weight: 400; line-height: 1.08; letter-spacing: -.015em; margin-bottom: 40px; max-width: 18ch; }
 .about .cols { columns: 2; column-gap: 56px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 500; }
 .about .cols p { break-inside: avoid; }
 .about .cols p + p { margin-top: .8em; }
@@ -227,13 +227,13 @@ a { color: inherit; }
 .cta .say { font-size: var(--s3); font-weight: 700; line-height: 1.25; max-width: 26ch; }
 .cta svg { width: 56px; height: 56px; flex: none; transition: transform .25s var(--ease); }
 .cta:hover svg { transform: translate(6px, -6px); }
-.cta .word { display: block; font-size: clamp(64px, 13.5vw, 260px); font-weight: 800; font-variation-settings: "wdth" 75; line-height: .86; letter-spacing: -.045em; }
+.cta .word { display: block; font-family: var(--serif); font-size: clamp(52px, 9.2vw, 172px); font-weight: 400; line-height: 1; letter-spacing: -.025em; }
 
 footer { background: var(--night); padding: clamp(72px, 9vw, 140px) var(--m) 32px; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
 footer .name { width: 100%; max-width: 980px; height: auto; }
 footer .row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 72px; }
 footer .reach { grid-column: 1 / 7; list-style: none; display: grid; gap: 10px; }
-footer .reach a { font-size: clamp(24px, 2.4vw, 36px); font-weight: 700; color: var(--gold); text-decoration: none; }
+footer .reach a { font-size: var(--s3); font-weight: 700; color: var(--gold); text-decoration: none; }
 footer .reach a:hover { text-decoration: underline; text-underline-offset: 4px; }
 footer .reach span { display: block; font-size: var(--s5); color: rgba(255,248,236,.7); }
 footer .reach a.contact { display: inline-flex; background: var(--honey); color: var(--ink); font-size: 19px; font-weight: 800; padding: 14px 26px; border-radius: 999px; margin-bottom: 10px; transition: background-color .15s, transform .15s var(--ease); }
@@ -270,7 +270,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   .hero { grid-template-columns: 1fr; grid-template-areas: "text" "demo" "pick"; row-gap: 40px; padding-top: 16px; }
   .hero .pick { margin-top: 0; }
   .bar nav a:not(.btn) { display: none; }
-  .hero h1 { font-size: clamp(50px, 15.5vw, 92px); }
+  .hero h1 { font-size: clamp(44px, 13vw, 84px); }
   .hero .lede { font-size: 20px; }
   .btn.big { width: 100%; justify-content: center; }
   .demo { grid-template-columns: 1fr; justify-self: stretch; }
@@ -282,7 +282,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   .how .field { min-height: 64svh; }
   .about .cols { columns: 1; font-size: 19px; }
   .cta { min-height: 0; }
-  .cta .word { font-size: 17vw; }
+  .cta .word { font-size: 12.5vw; }
   footer .row { grid-template-columns: 1fr; }
   footer .reach, footer .links { grid-column: auto; }
   footer .legal { flex-direction: column; }
@@ -295,7 +295,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
 @media (max-width: 360px) {
   .bar img { height: 32px; }
   .btn.small { padding: 9px 14px; font-size: 14px; }
-  .hero h1 { font-size: 15vw; }
+  .hero h1 { font-size: 13vw; }
   .steps button { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -321,7 +321,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
 <main>
 <section class="hero" aria-labelledby="title">
   <div class="text">
-    <h1 id="title" class="rise">“idk, you pick.”</h1>
+    <h1 id="title" class="rise">“idk, you&nbsp;pick.”</h1>
     <p class="lede rise">Never again. Lychee reads the photos you've already taken and plans your next date night near you, in about a minute.</p>
     <div class="actions rise">
       <a class="btn big" href="https://apps.apple.com/app/id6829358121"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg>Get started for free</a>
