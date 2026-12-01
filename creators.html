@@ -199,7 +199,7 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
       <div class="kit" id="kit">
         <b>Next: your creator kit</b>
         <p>App recordings, screenshots, the logo, Miso stickers and video ideas, all in one place.</p>
-        <a class="kitbtn" href="kit">Open your creator kit</a>
+        <a class="kitbtn" id="kitLink" href="kit">Open your creator kit</a>
       </div>
       <button type="button" class="ghost" id="save">Save a copy</button>
     </section>
@@ -211,7 +211,7 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
 "use strict";
 var API = "https://bkjwtimuniyogsnaavrq.supabase.co/functions/v1/creators";
 var token = new URLSearchParams(location.search).get("t") || "";
-var version = null, creatorName = null;
+var version = null, creatorName = null, creatorCode = null;
 function el(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function inline(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); }
@@ -250,6 +250,9 @@ function showSigned(r, fresh) {
   el("doneSig").textContent = r.signedName || r.name || "";
   el("doneDay").textContent = new Date(r.signedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   if (fresh) { el("seal").classList.add("stamp"); el("done").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); }
+  // Their offer code fills in the kit (codes are letters and digits only; anything else just opens the plain kit)
+  var code = r.code || creatorCode;
+  el("kitLink").href = /^[A-Z0-9]{3,20}$/.test(code || "") ? "kit?code=" + code : "kit";
   var rec = el("record"); rec.innerHTML = "";
   [["Agreement", "Version " + r.version], ["Signed", when(r.signedAt)], r.termsSha256 ? ["Reference", r.termsSha256.slice(0, 16)] : null]
     .filter(Boolean).forEach(function (p) { var d = document.createElement("div"); d.textContent = p[0] + ": " + p[1]; rec.appendChild(d); });
@@ -283,7 +286,7 @@ fetch(API + (token ? "?t=" + encodeURIComponent(token) : ""))
   .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
   .then(function (res) {
     if (res.status !== 200) { el("meta").textContent = ""; notice("This signing link isn't valid. Email renee@withlychee.com for a new one."); return; }
-    var b = res.body; version = b.version; creatorName = b.name;
+    var b = res.body; version = b.version; creatorName = b.name; creatorCode = b.code || null;
     el("meta").textContent = "Version " + b.version;
     if (b.summary) renderSummary(b.summary);
     el("doc").innerHTML = render(b.terms);
@@ -291,7 +294,7 @@ fetch(API + (token ? "?t=" + encodeURIComponent(token) : ""))
     if (!token) { notice("Your personal signing link comes by email from renee@withlychee.com."); return; }
     el("parties").hidden = false;
     el("parties").innerHTML = "<div><b>Pomegranate Planning, LLC</b>makers of lychee</div><div><b>" + esc(b.name || "You") + "</b>" + esc(b.handle) + "</div>";
-    if (b.signedAt) { showSigned({ name: b.name, signedName: b.signedName, signedAt: b.signedAt, version: b.version }, false); return; }
+    if (b.signedAt) { showSigned({ name: b.name, signedName: b.signedName, signedAt: b.signedAt, version: b.version, code: b.code }, false); return; }
     el("sign").hidden = false;
   })
   .catch(function () { el("meta").textContent = ""; notice("Couldn't load the agreement. Check your connection and reload the page."); });
