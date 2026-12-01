@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.withlychee.com/">
 <meta name="apple-itunes-app" content="app-id=6829358121">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.withlychee.com/#org", "name": "Lychee", "legalName": "Pomegranate Planning, LLC", "url": "https://www.withlychee.com/", "logo": "https://www.withlychee.com/brand/lychee-wordmark-ink.png", "sameAs": ["https://apps.apple.com/app/id6829358121", "https://www.tiktok.com/@lycheedates"]}, {"@type": "WebSite", "@id": "https://www.withlychee.com/#site", "name": "Lychee: Date Planner", "url": "https://www.withlychee.com/", "publisher": {"@id": "https://www.withlychee.com/#org"}}, {"@type": "MobileApplication", "@id": "https://www.withlychee.com/#app", "name": "Lychee: Date Planner", "description": "A date night planner for iPhone. It looks through the last year of your photos on your phone, learns what you two enjoy, and plans a whole night out with real places near you that are open that night.", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "downloadUrl": "https://apps.apple.com/app/id6829358121", "installUrl": "https://apps.apple.com/app/id6829358121", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://www.withlychee.com/#org"}, "image": "https://www.withlychee.com/assets/preview-poster.jpg"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.withlychee.com/#org", "name": "Lychee", "legalName": "Pomegranate Planning, LLC", "url": "https://www.withlychee.com/", "logo": "https://www.withlychee.com/brand/lychee-wordmark-ink.png", "sameAs": ["https://apps.apple.com/app/id6829358121", "https://www.tiktok.com/@lycheedates"]}, {"@type": "WebSite", "@id": "https://www.withlychee.com/#site", "name": "Lychee: Date Planner", "url": "https://www.withlychee.com/", "publisher": {"@id": "https://www.withlychee.com/#org"}}, {"@type": "MobileApplication", "@id": "https://www.withlychee.com/#app", "name": "Lychee: Date Planner", "description": "A date night planner for iPhone. It looks through the last year of your photos on your phone, learns what you two enjoy, and plans a whole night out with real places near you that are open that night.", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "downloadUrl": "https://apps.apple.com/app/id6829358121", "installUrl": "https://apps.apple.com/app/id6829358121", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://www.withlychee.com/#org"}, "image": "https://www.withlychee.com/assets/preview-poster.jpg"}, {"@type": "FAQPage", "@id": "https://www.withlychee.com/#faq", "mainEntity": [{"@type": "Question", "name": "What is lychee?", "acceptedAnswer": {"@type": "Answer", "text": "Lychee is a date night planner app for iPhone. It looks through the last year of photos on your phone, learns what the two of you enjoy, and plans a whole night out with real places near you that are open that night, with the times, the route and the cost up front."}}, {"@type": "Question", "name": "Do my photos leave my iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lychee reads your photos right on your iPhone and never uploads them. Only short notes about what it learned, like the tastes you keep and the area you go out in, go to our server so it can find real places. The privacy policy has the details."}}, {"@type": "Question", "name": "Which iPhones does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone 15 Pro or newer, on iOS 27 with Apple Intelligence turned on. Apple Intelligence is what plans the night, right on your phone."}}, {"@type": "Question", "name": "How does it know what's open?", "acceptedAnswer": {"@type": "Answer", "text": "It checks real listings for the night you pick, including opening hours and what's on. Listings can be wrong now and then, so a quick check before you head out never hurts."}}, {"@type": "Question", "name": "What if I don't like a stop?", "acceptedAnswer": {"@type": "Answer", "text": "Swipe it for another. You can also ask for a cheaper night, an earlier one or a rain plan, or just tell Miso, lychee's planner, what you're in the mood for."}}, {"@type": "Question", "name": "Do I have to share my photos?", "acceptedAnswer": {"@type": "Answer", "text": "No. If you'd rather not, answer a few quick questions instead and lychee plans from those."}}, {"@type": "Question", "name": "Where does it work?", "acceptedAnswer": {"@type": "Answer", "text": "Anywhere with places to go. It plans with real places near you, so it shines in cities and towns with plenty going on."}}, {"@type": "Question", "name": "Who makes lychee?", "acceptedAnswer": {"@type": "Answer", "text": "Lychee is made by Pomegranate Planning, LLC, a small team that wanted date night to stop being a negotiation. Questions, a wrong venue or a data request: write to us."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Young+Serif&display=swap" rel="stylesheet">
@@ -230,6 +230,16 @@ a { color: inherit; }
 .about .end:hover { background: var(--plum); }
 
 /* Questions people ask */
+.reads { background: var(--cream); color: var(--ink); padding: clamp(80px, 9vw, 150px) var(--m); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.reads h2 { font-family: var(--serif); font-size: clamp(30px, 3vw, 46px); font-weight: 400; line-height: 1.08; letter-spacing: -.015em; }
+.reads .intro p { font-size: var(--s4); margin-top: 16px; max-width: 30ch; color: #4C4038; }
+.reads .intro a { display: inline-block; margin-top: 22px; font-weight: 800; text-decoration-color: var(--honey); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.reads .posts { list-style: none; display: grid; }
+.reads .posts a { display: grid; gap: 6px; padding: 22px 0; border-top: 2px solid var(--ink); text-decoration: none; }
+.reads .posts li:last-child a { border-bottom: 2px solid var(--ink); }
+.reads .k { font-size: 14px; font-weight: 800; color: #8A5A00; }
+.reads .t { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; }
+.reads .posts a:hover .t { text-decoration: underline; text-decoration-color: var(--honey); text-decoration-thickness: 3px; }
 .faq { background: var(--night); color: var(--cream); padding: clamp(88px, 10vw, 160px) var(--m); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
 .faq h2 { font-family: var(--serif); font-size: clamp(30px, 3vw, 46px); font-weight: 400; line-height: 1.08; letter-spacing: -.015em; }
 .faq .intro p { font-size: var(--s4); color: rgba(255,248,236,.78); margin-top: 16px; max-width: 30ch; }
@@ -303,7 +313,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   .how { grid-template-columns: 1fr; }
   .how .field { min-height: 64svh; }
   .about .cols { columns: 1; font-size: 19px; }
-  .faq { grid-template-columns: 1fr; }
+  .faq, .reads { grid-template-columns: 1fr; }
   .faq details { padding: 18px 18px; }
   .cta { min-height: 0; }
   .cta .word { font-size: 12.5vw; }
@@ -464,6 +474,15 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
     <details><summary>Where does it work?</summary><p>Anywhere with places to go. It plans with real places near you, so it shines in cities and towns with plenty going on.</p></details>
     <details><summary>Who makes lychee?</summary><p>Lychee is made by Pomegranate Planning, LLC, a small team that wanted date night to stop being a negotiation. Questions, a wrong venue or a data request: <a href="#contact" data-mail data-where="faq">write to us</a>.</p></details>
   </div>
+</section>
+
+<section class="reads" id="blog" aria-labelledby="readsTitle" data-section="blog">
+  <div class="intro">
+    <h2 id="readsTitle">From the blog</h2>
+    <p>Researched, slightly nosy reads on how couples decide, plan and stay in.</p>
+    <a href="/blog" data-where="home_blog_all">All posts</a>
+  </div>
+  <!-- blog:start --><ul class="posts"><li><a href="/blog/decide-what-to-do-on-date-night" data-where="home_blog"><span class="k">Decisions</span><span class="t">Can&#x27;t decide what to do on date night? 5 ways to settle it, compared</span></a></li><li><a href="/blog/what-do-you-want-to-eat" data-where="home_blog"><span class="k">Food fights</span><span class="t">&quot;What do you want to eat?&quot; Why it&#x27;s the hardest question in a relationship</span></a></li><li><a href="/blog/how-to-plan-a-date" data-where="home_blog"><span class="k">Planning</span><span class="t">How to plan a date like an event planner (in about 15 minutes)</span></a></li></ul><!-- blog:end -->
 </section>
 
 <a class="cta" data-where="cta_band" data-section="cta" href="https://apps.apple.com/app/id6829358121">

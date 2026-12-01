@@ -83,7 +83,7 @@ figure.hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-r
 .toc a:hover, .toc a.on { color: var(--ink); border-left-color: var(--honey); }
 .body { grid-column: 2; }
 .body > p, .body > ul, .body > ol { margin-top: 20px; }
-.body > p:first-child::first-letter { font-family: var(--serif); float: left; font-size: 4.1em; line-height: .82; margin: 8px 12px 0 0; color: var(--plum); }
+.body > .answer + p::first-letter { font-family: var(--serif); float: left; font-size: 4.1em; line-height: .82; margin: 8px 12px 0 0; color: var(--plum); }
 .body h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.3vw, 38px); line-height: 1.1; letter-spacing: -.01em; margin-top: 56px; text-wrap: balance; }
 .body h3 { font-weight: 800; font-size: 22px; line-height: 1.25; margin-top: 34px; }
 .body h2 + p, .body h3 + p { margin-top: 12px; }
@@ -159,3 +159,15 @@ blockquote cite { display: block; font-style: normal; font-size: 15px; color: va
   html { scroll-behavior: auto; }
   *, *::before { transition: none !important; animation: none !important; }
 }
+
+/* Short answer, quick questions and the author (SEO/AEO, 2026-12-01) */
+.answer { background: var(--blush); border-radius: 20px; padding: 22px 26px; margin-bottom: 36px; }
+.answer .label { font-size: 14px; font-weight: 800; color: var(--plum); }
+.answer p + p { margin-top: 6px; font-size: 19px; line-height: 1.5; }
+.qa { margin-top: 8px; }
+.qa h3 { font-size: 20px; }
+.author { display: flex; gap: 16px; align-items: flex-start; margin-top: 48px; padding: 22px 24px; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); }
+.author .av { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--honey); display: grid; place-items: center; font-family: var(--serif); font-size: 24px; color: var(--ink); }
+.author p { font-size: 16px; line-height: 1.5; }
+main.index > .author { max-width: 900px; margin: clamp(56px, 7vw, 88px) auto 0; }
+.meta a { color: inherit; text-decoration-color: var(--honey); text-underline-offset: 3px; }

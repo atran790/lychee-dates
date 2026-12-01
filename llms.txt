@@ -1,0 +1,18 @@
+# Lychee: Date Planner
+
+> Lychee is a date night planner app for iPhone. It looks through the last year of photos on your phone, learns what the two of you enjoy, and plans a whole night out with real places near you that are open that night, with the times, the route and the cost up front. Photos are read on the iPhone and never uploaded. It needs an iPhone 15 Pro or newer on iOS 27 with Apple Intelligence on. Made by Pomegranate Planning, LLC.
+
+## App
+
+- [Lychee home page](https://www.withlychee.com/): what the app does, privacy and an FAQ
+- [Lychee on the App Store](https://apps.apple.com/app/id6829358121)
+- [Privacy policy](https://www.withlychee.com/privacy)
+
+## The lychee blog (https://www.withlychee.com/blog), written by Renee
+
+- [Can't decide what to do on date night? 5 ways to settle it, compared](https://www.withlychee.com/blog/decide-what-to-do-on-date-night): To decide what to do on date night, take the choosing out of the moment. Pick one system and keep it for a month: a date jar, a short shared list, taking turns, a coin flip between two options, or an app that drafts a plan you edit. Most couples do best mixing two, like pulling two places from a list and flipping a coin.
+- ["What do you want to eat?" Why it's the hardest question in a relationship](https://www.withlychee.com/blog/what-do-you-want-to-eat): "What do you want to eat?" is hard because there are too many options, nobody wants the blame for a bad pick, and the question comes up when you're both already hungry. The fix is a rule: one person names three places and the other picks one, or you choose from five places you both always like.
+- [How to plan a date like an event planner (in about 15 minutes)](https://www.withlychee.com/blog/how-to-plan-a-date): To plan a date, write a one-line brief (budget, mood, distance and when you want to be home), then pick three stops close together: an opener, a main event and a finish. Check hours, book what you can, leave 15 minutes between stops, keep one backup and save the best stop for last. It takes about 15 minutes.
+- [The date night fight couples keep having, and how to end it](https://www.withlychee.com/blog/date-night-fight): The date night fight is usually about who does the invisible work: noticing it's been too long, finding places, booking and following up. To end it, name the job instead of blaming the person, split the planning stages, put date night on a recurring calendar event, and thank whoever plans.
+- [Date night at home is having a moment. How to make it feel like a real date](https://www.withlychee.com/blog/date-night-at-home): To make date night at home feel like a real date, treat it like plans: agree on a start time in the morning, change one thing about how you look, change the lighting or the room, make something together and put the phones in another room. Plan an ending too, like a dessert you made or a walk.
+- [Date night quiz: plan your dream date and we'll guess how long you've been together](https://www.withlychee.com/blog/date-night-quiz): This date night quiz has eight questions and takes about two minutes. Plan your ideal Friday night one choice at a time, and your score guesses which stage your relationship is in, from the first few months to the long haul. No sign-up.
