@@ -515,6 +515,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
     var stops = $("stops"); stops.innerHTML = "";
     n.stops.forEach(function (s) { var li = document.createElement("li"); li.innerHTML = "<time></time><span></span>"; li.firstChild.textContent = s.time; li.lastChild.textContent = s.stop; stops.appendChild(li); });
     $("cost").textContent = "About $" + Math.max(n.cost, 20) + " for two";
+    document.querySelector(".s-night .when").textContent = "Saturday at " + n.stops[0].time;
     [$("cost"), document.querySelector(".pick-it")].forEach(function (e) { e.style.opacity = 0; });
     await wait(reduce ? 10 : 700, id);
     if (reduce) h.textContent = n.title;
