@@ -236,6 +236,8 @@ footer .reach { grid-column: 1 / 7; list-style: none; display: grid; gap: 10px; 
 footer .reach a { font-size: clamp(24px, 2.4vw, 36px); font-weight: 700; color: var(--gold); text-decoration: none; }
 footer .reach a:hover { text-decoration: underline; text-underline-offset: 4px; }
 footer .reach span { display: block; font-size: var(--s5); color: rgba(255,248,236,.7); }
+footer .reach a.contact { display: inline-flex; background: var(--honey); color: var(--ink); font-size: 19px; font-weight: 800; padding: 14px 26px; border-radius: 999px; margin-bottom: 10px; transition: background-color .15s, transform .15s var(--ease); }
+footer .reach a.contact:hover { background: var(--gold); text-decoration: none; transform: translateY(-2px); }
 footer .links { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; align-content: start; list-style: none; font-size: var(--s5); }
 footer .links a { text-decoration: none; opacity: .85; } footer .links a:hover { opacity: 1; text-decoration: underline; }
 footer .legal { display: flex; justify-content: space-between; gap: 16px; margin-top: 96px; font-size: 13px; color: rgba(255,248,236,.62); }
@@ -417,7 +419,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
     <p><b>Lychee</b> reads your camera roll <mark class="h">on your iPhone</mark>, so your photos are never uploaded. Only what it learned leaves your phone, like the tastes you keep and the area you go out in, so it can find <mark class="p">real places open that night</mark>.</p>
     <p>Then <mark class="g">Apple Intelligence</mark> plans the whole night: dinner you'll actually be excited about, something fun after, a sweet stop to end on, with times, routes and costs up front. Not feeling a stop? Swipe it for another.</p>
     <p>It works on <mark class="h">iPhone 15 Pro or newer</mark> on iOS 27 with Apple Intelligence on.</p>
-    <p><a class="end" href="mailto:anh@withlychee.com">Questions? Write to us.</a></p>
+    <p><a class="end" href="#contact" data-mail>Questions? Write to us.</a></p>
   </div>
 </section>
 
@@ -431,7 +433,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   <img class="name rise" src="brand/lychee-wordmark-cream.png" alt="Lychee" width="962" height="388" loading="lazy">
   <div class="row">
     <ul class="reach">
-      <li><a href="mailto:anh@withlychee.com">anh@withlychee.com</a><span>Support, a wrong venue, or a data request</span></li>
+      <li id="contact"><a class="contact" href="#contact" data-mail>Contact us</a><span>Support, a wrong venue, or a data request</span></li>
       <li><a href="https://apps.apple.com/app/id6829358121">Get started for free</a></li>
     </ul>
     <ul class="links">
@@ -666,6 +668,10 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; play("scan"); } else if (!e.isIntersecting && started) { run++; started = false; } });
   }, { threshold: 0.3 }).observe(document.querySelector(".phone"));
+
+  // Contact: the address is put together here, so it never sits in the page for scrapers to collect
+  var mail = "mailto:" + ["renee", "withlychee.com"].join("@") + "?subject=" + encodeURIComponent("Hi from withlychee.com") + "&body=" + encodeURIComponent("Hi Renee,\n\n");
+  document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = mail; });
 
   // Entrances: each part of a section rises in turn
   var io = new IntersectionObserver(function (es) {
