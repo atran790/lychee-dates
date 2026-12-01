@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1A1030">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <title>Creator Partnership Agreement - lychee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,12 +49,12 @@ body {
 .perk:nth-child(3) { background: var(--paper); transform: rotate(1.5deg); }
 
 /* The contract: a quiet paper sheet with a ticket-stub edge */
-.sheet { position: relative; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 30px 26px 26px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+.sheet { position: relative; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 30px 26px 26px;
+  /* Ticket notches are holes punched in the sheet, so they always show the page behind, whatever a dark-mode tool does to colours */
+  -webkit-mask: radial-gradient(circle 13px at 0 var(--ny, -40px), #0000 12px, #000 13px), radial-gradient(circle 13px at 100% var(--ny, -40px), #0000 12px, #000 13px); -webkit-mask-composite: source-in; mask: radial-gradient(circle 13px at 0 var(--ny, -40px), #0000 12px, #000 13px), radial-gradient(circle 13px at 100% var(--ny, -40px), #0000 12px, #000 13px); mask-composite: intersect; }
 .sheet { --pad: 26px; }
 .head { position: relative; padding-bottom: 20px; margin-bottom: 22px; border-bottom: 2px dashed var(--rule); }
 /* Ticket-stub notches, centered on the dashed line */
-.head::before, .head::after { content: ""; position: absolute; bottom: -14px; width: 26px; height: 26px; border-radius: 50%; background: var(--night); }
-.head::before { left: calc(-1 * var(--pad) - 13px); } .head::after { right: calc(-1 * var(--pad) - 13px); }
 .head h2 { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
 .meta { color: var(--muted); font-size: 15px; margin-top: 6px; }
 .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; font-size: 15px; line-height: 1.45; }
@@ -124,12 +126,13 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
 [hidden] { display: none !important; }
 
 @media (max-width: 420px) { .parties { grid-template-columns: 1fr; } .sheet { padding: 26px 18px 22px; --pad: 18px; } .sticker { display: none; } .seal { width: 92px; height: 92px; font-size: 15px; } }
+@media (prefers-color-scheme: dark) { html { background: var(--night); } }
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } button { transition: none; } }
 @media print {
   html, body { background: #fff !important; color: #000; padding: 0; }
   .bar, .invite .perks, .sticker, button, footer, .notice, .kit { display: none !important; }
   .invite h1 { color: #000; font-size: 32pt; } .invite h1 .x { color: #000; } .invite h1 .logoword { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .invite p { color: #333; }
-  .sheet { box-shadow: none; border: 1px solid #999; } .head::before, .head::after { display: none; }
+  .sheet { border: 1px solid #999; -webkit-mask: none; mask: none; }
   .seal { animation: none; }
   .scrollbox { max-height: none; overflow: visible; border: 0; padding: 0; }
   .fullhead span { display: none; }
@@ -241,6 +244,10 @@ function renderSummary(text) {
 }
 function when(iso) { return new Date(iso).toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" }); }
 function day(iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+// Where the dashed line meets the sheet edges: the notches sit there, centred on the line
+function placeNotches() { var s = document.querySelector(".sheet"), h = document.querySelector(".head"); if (s && h) s.style.setProperty("--ny", Math.round(h.getBoundingClientRect().bottom - s.getBoundingClientRect().top - 1) + "px"); }
+placeNotches(); addEventListener("resize", placeNotches);
+if (window.ResizeObserver) new ResizeObserver(placeNotches).observe(document.querySelector(".head"));
 function notice(text) { el("notice").textContent = text; el("notice").hidden = false; }
 function showSigned(r, fresh) {
   el("sign").hidden = true; el("done").hidden = false;
@@ -291,7 +298,7 @@ fetch(API + (token ? "?t=" + encodeURIComponent(token) : ""))
     if (b.summary) renderSummary(b.summary);
     el("doc").innerHTML = render(b.terms);
     if (b.name) el("who").textContent = b.name;
-    if (!token) { notice("Your personal signing link comes by email from renee@withlychee.com."); return; }
+    if (!token) return;
     el("parties").hidden = false;
     el("parties").innerHTML = "<div><b>Pomegranate Planning, LLC</b>makers of lychee</div><div><b>" + esc(b.name || "You") + "</b>" + esc(b.handle) + "</div>";
     if (b.signedAt) { showSigned({ name: b.name, signedName: b.signedName, signedAt: b.signedAt, version: b.version, code: b.code }, false); return; }
