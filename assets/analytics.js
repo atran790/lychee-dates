@@ -1,6 +1,7 @@
 // PostHog for withlychee.com: the same PostHog project as the app (Lychee, 772938), so website visits and the app
 // funnel live in one place. Every page loads this with its name: <script src="assets/analytics.js" data-page="home"></script>
-// - No cookies (localStorage only), Do Not Track respected, no IP kept (as the privacy policy says), anonymous events.
+// - No cookies (localStorage only), Do Not Track respected, anonymous events. PostHog records the IP but we turn off
+//   location lookup from it ($geoip_disable), as the privacy policy says (owner, 2026-12-01: keep IPs, reword the policy).
 // - The agreement page doesn't load this at all (its URL carries the private signing token). As a second guard, any
 //   signing token that still turns up (a referrer, a stored entry URL) is cut out of every property, however nested.
 // - Pages call lyTrack("event", {props}); on localhost it only logs to the console unless the URL has ?ph=1.
