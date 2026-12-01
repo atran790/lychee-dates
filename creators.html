@@ -97,6 +97,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .seal small { display: block; font-weight: 600; font-size: 11px; margin-top: 3px; }
 .stamp { animation: stamp .5s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes stamp { from { transform: rotate(-30deg) scale(2.2); opacity: 0; } to { transform: rotate(-10deg) scale(1); opacity: 1; } }
+.signed-sig { grid-column: 1 / -1; }
 .record { grid-column: 1 / -1; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
 .record div { margin-bottom: 3px; }
 .done .ghost { grid-column: 1 / -1; }
@@ -167,6 +168,7 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
         <p id="doneText"></p>
       </div>
       <div class="seal" id="seal" aria-hidden="true"><div>Signed<small id="sealDate"></small></div></div>
+      <div class="signed-sig"><div class="sigline" id="doneSig"></div><div class="siglabel"><span>Signature</span><span id="doneDay"></span></div></div>
       <div class="record" id="record"></div>
       <button type="button" class="ghost" id="save">Save a copy</button>
     </section>
@@ -194,13 +196,15 @@ function render(text) {
   return html + (list ? "</ul>" : "");
 }
 function when(iso) { return new Date(iso).toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" }); }
-function day(iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+function day(iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
 function notice(text) { el("notice").textContent = text; el("notice").hidden = false; }
 function showSigned(r, fresh) {
   el("sign").hidden = true; el("done").hidden = false;
   var first = (r.name || creatorName || "").split(" ")[0];
   el("doneText").textContent = "Welcome to lychee" + (first ? ", " + first : "") + ". Signed " + when(r.signedAt) + ".";
   el("sealDate").textContent = day(r.signedAt);
+  el("doneSig").textContent = r.signedName || r.name || "";
+  el("doneDay").textContent = new Date(r.signedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   if (fresh) { el("seal").classList.add("stamp"); el("done").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); }
   var rec = el("record"); rec.innerHTML = "";
   [["Agreement", "Version " + r.version], ["Signed", when(r.signedAt)], r.termsSha256 ? ["Reference", r.termsSha256.slice(0, 16)] : null]
@@ -224,7 +228,7 @@ el("form").addEventListener("submit", function (e) {
     t: token, name: el("name").value, paypal: el("paypal").value, iphone: el("iphone").value, agree: el("agree").checked, version: version }) })
     .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
     .then(function (res) {
-      if (res.status === 200) { showSigned(res.body, true); return; }
+      if (res.status === 200) { showSigned(Object.assign({ signedName: res.body.name }, res.body), true); return; }
       var why = { name: "Check your name.", paypal: "Check your PayPal email.", iphone: "Add your iPhone model.", agree: "Tick the box to agree.",
         signed: "This agreement is already signed.", version: "This page is out of date. Reload it and sign again.", link: "This link isn't valid." }[res.body.error];
       el("error").textContent = why || "That didn't go through. Try again, or email renee@withlychee.com.";
@@ -243,7 +247,7 @@ fetch(API + (token ? "?t=" + encodeURIComponent(token) : ""))
     if (!token) { notice("Your personal signing link comes by email from renee@withlychee.com."); return; }
     el("parties").hidden = false;
     el("parties").innerHTML = "<div><b>Pomegranate Planning, LLC</b>makers of lychee</div><div><b>" + esc(b.name || "You") + "</b>" + esc(b.handle) + "</div>";
-    if (b.signedAt) { showSigned({ name: b.name, signedAt: b.signedAt, version: b.version }, false); return; }
+    if (b.signedAt) { showSigned({ name: b.name, signedName: b.signedName, signedAt: b.signedAt, version: b.version }, false); return; }
     el("sign").hidden = false;
   })
   .catch(function () { el("meta").textContent = ""; notice("Couldn't load the agreement. Check your connection and reload the page."); });
