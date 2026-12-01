@@ -174,8 +174,6 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
         </div>
         <label for="paypal">PayPal email for payouts</label>
         <input type="email" id="paypal" autocomplete="email" maxlength="254" required>
-        <label for="iphone">Your iPhone model</label>
-        <input type="text" id="iphone" placeholder="For example, iPhone 16 Pro" maxlength="60" required>
         <div class="check">
           <input type="checkbox" id="agree">
           <label for="agree">I've read this agreement, I agree to it, and I agree to sign it electronically.</label>
@@ -247,11 +245,10 @@ function showSigned(r, fresh) {
     .filter(Boolean).forEach(function (p) { var d = document.createElement("div"); d.textContent = p[0] + ": " + p[1]; rec.appendChild(d); });
 }
 function valid() {
-  return el("name").value.trim().length >= 2 && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(el("paypal").value.trim())
-    && el("iphone").value.trim().length >= 2 && el("agree").checked;
+  return el("name").value.trim().length >= 2 && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(el("paypal").value.trim()) && el("agree").checked;
 }
 el("today").textContent = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-["name", "paypal", "iphone", "agree"].forEach(function (id) {
+["name", "paypal", "agree"].forEach(function (id) {
   el(id).addEventListener("input", function () { el("submit").disabled = !valid(); el("sigline").textContent = el("name").value.trim(); });
   el(id).addEventListener("change", function () { el("submit").disabled = !valid(); });
 });
@@ -261,11 +258,11 @@ el("form").addEventListener("submit", function (e) {
   if (!valid()) return;
   el("submit").disabled = true; el("submit").textContent = "Signing…"; el("error").textContent = "";
   fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-    t: token, name: el("name").value, paypal: el("paypal").value, iphone: el("iphone").value, agree: el("agree").checked, version: version }) })
+    t: token, name: el("name").value, paypal: el("paypal").value, agree: el("agree").checked, version: version }) })
     .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
     .then(function (res) {
       if (res.status === 200) { showSigned(Object.assign({ signedName: res.body.name }, res.body), true); return; }
-      var why = { name: "Check your name.", paypal: "Check your PayPal email.", iphone: "Add your iPhone model.", agree: "Tick the box to agree.",
+      var why = { name: "Check your name.", paypal: "Check your PayPal email.", agree: "Tick the box to agree.",
         signed: "This agreement is already signed.", version: "This page is out of date. Reload it and sign again.", link: "This link isn't valid." }[res.body.error];
       el("error").textContent = why || "That didn't go through. Try again, or email renee@withlychee.com.";
       el("submit").textContent = "Sign agreement"; el("submit").disabled = !valid();
