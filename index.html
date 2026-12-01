@@ -1,81 +1,567 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lychee: Date Planner</title>
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lychee: Date Planner. Date night, planned from your photos</title>
+<meta name="description" content="Lychee reads the photos you've already taken, learns what you two love, and plans your next date night with real places near you. Free week on the App Store.">
+<meta name="theme-color" content="#1A1030">
+<meta property="og:title" content="Lychee: Date Planner">
+<meta property="og:description" content="Date night, planned from your photos.">
+<meta property="og:image" content="https://www.withlychee.com/assets/preview-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #1A1030; --plum: #2E1A4C; --honey: #F8B226; --gold: #FFD36A; --pink: #FF5D8F; --cream: #FFF8EC; --ink: #2B2118; --white: #FFFFFF;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --serif: "Young Serif", Georgia, serif;
+  --m: clamp(20px, 4vw, 56px);
+  --s1: clamp(56px, 9vw, 148px); --s2: clamp(34px, 4.6vw, 72px); --s3: clamp(22px, 2.1vw, 32px); --s4: 19px; --s5: 16px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: #FFF8EC;
-    color: #2B2118;
-    line-height: 1.7;
-    padding: 60px 24px;
+html { scroll-behavior: smooth; }
+body { font-family: var(--display); font-size: var(--s4); line-height: 1.5; color: var(--cream); background: var(--night); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { padding: 0 var(--m); }
+
+/* Bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px var(--m); position: relative; z-index: 2; }
+.bar img { height: 40px; width: auto; }
+.bar nav { display: flex; align-items: center; gap: 28px; font-size: var(--s5); font-weight: 600; }
+.bar nav a { text-decoration: none; opacity: .85; transition: opacity .15s; }
+.bar nav a:hover { opacity: 1; }
+.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; border-radius: 999px; transition: transform .15s var(--ease), background-color .15s; }
+.btn:active { transform: scale(.97); }
+.btn.small { background: var(--honey); color: var(--ink); padding: 10px 18px; font-size: var(--s5); opacity: 1 !important; }
+.btn.small:hover { background: var(--gold); }
+
+/* Hero: the scan and the plan, live */
+.hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "text demo" "pick demo"; column-gap: clamp(24px, 4vw, 72px); row-gap: 0; align-items: center; align-content: center; padding: 8px var(--m) 72px; }
+.hero .text { grid-area: text; align-self: end; }
+.hero .pick { grid-area: pick; align-self: start; }
+.hero .demo { grid-area: demo; }
+.hero h1 { font-size: clamp(56px, 7.6vw, 124px); font-weight: 800; font-variation-settings: "wdth" 80; line-height: .9; letter-spacing: -.035em; text-wrap: balance; }
+.hero .lede { font-size: var(--s3); line-height: 1.3; margin-top: 28px; max-width: 30ch; color: var(--cream); }
+.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 32px; }
+.btn.big { background: var(--honey); color: var(--ink); padding: 16px 26px; font-size: 19px; }
+.btn.big:hover { background: var(--gold); transform: translateY(-2px); }
+.btn.big svg { width: 20px; height: 20px; }
+.note { font-size: var(--s5); color: rgba(255,248,236,.78); max-width: 34ch; }
+
+/* The camera roll picker (the live thing) */
+.pick { margin-top: 44px; }
+.pick h2 { font-size: var(--s4); font-weight: 700; margin-bottom: 4px; }
+.pick p { font-size: var(--s5); color: rgba(255,248,236,.78); margin-bottom: 14px; }
+.roll { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; max-width: 560px; }
+.roll button { position: relative; aspect-ratio: 3 / 4; border: 0; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: var(--plum); transition: transform .18s var(--ease), padding .18s var(--ease), background-color .18s; }
+.roll button img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; transition: opacity .18s, transform .3s var(--ease); }
+.roll button:hover img { transform: scale(1.06); }
+.roll button[aria-pressed="false"] img { opacity: .55; }
+.roll button[aria-pressed="true"] { transform: translateY(-4px); background: var(--honey); padding: 3px; }
+.roll .tick { position: absolute; right: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--honey); color: var(--ink); display: grid; place-items: center; opacity: 0; transform: scale(.9); transition: transform .2s var(--ease), opacity .2s; }
+.roll button[aria-pressed="true"] .tick { transform: scale(1); opacity: 1; }
+.roll .tick svg { width: 12px; height: 12px; }
+.pick .go { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
+.btn.line { background: var(--cream); color: var(--night); padding: 11px 20px; font-size: var(--s5); border: 0; cursor: pointer; font-family: inherit; }
+.btn.line:hover { background: var(--gold); }
+.btn.line:disabled { opacity: .4; cursor: not-allowed; }
+.pick .count { font-size: var(--s5); color: rgba(255,248,236,.78); }
+
+/* The stage: the app's own screens, rebuilt live */
+.demo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; justify-self: center; }
+.steps { list-style: none; display: grid; gap: 6px; }
+.steps button { all: unset; cursor: pointer; display: block; font-size: var(--s4); font-weight: 700; line-height: 1.2; padding: 8px 0; color: rgba(255,248,236,.42); transition: color .24s, transform .24s var(--ease); }
+.steps button:hover { color: rgba(255,248,236,.75); }
+.steps button[aria-current="step"] { color: var(--cream); transform: translateX(6px); }
+.steps button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+.phone { --w: clamp(280px, 25vw, 360px); position: relative; width: var(--w); aspect-ratio: 9 / 19.5; border-radius: calc(var(--w) * .13); overflow: hidden; background: #160D2A; box-shadow: 0 0 0 calc(var(--w) * .028) #0B0716, 0 0 0 calc(var(--w) * .034) rgba(255,248,236,.14); /* taste-skill-ignore: the phone body of the data-ui app fragment */ color: var(--cream); font-size: calc(var(--w) * .04); isolation: isolate; }
+.phone .island { position: absolute; top: 2.2%; left: 50%; width: 30%; height: 3.3%; transform: translateX(-50%); background: #000; border-radius: 99px; z-index: 9; }
+.screen { position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; }
+.screen.on { opacity: 1; }
+
+/* Scan screen */
+.s-scan { background: #2A1748; }
+.s-scan header, .s-plan header { position: absolute; top: 9%; left: 7%; right: 7%; display: flex; gap: 3.5%; align-items: center; z-index: 3; }
+.s-scan header img, .s-plan header img { width: 17%; height: auto; flex: none; }
+.s-scan h3, .s-plan h3 { font-size: 1.45em; line-height: 1.1; font-weight: 800; }
+.s-scan header small, .s-plan header small { display: block; font-size: .78em; font-weight: 500; opacity: .7; margin-top: .25em; }
+.lens { position: absolute; left: 22%; top: 34%; width: 56%; height: 30%; border-radius: 9%; box-shadow: inset 0 0 0 2px rgba(255,248,236,.55); overflow: hidden; z-index: 2; } /* taste-skill-ignore: the app's own lens frame */
+.lens .shine { position: absolute; left: 0; right: 0; height: 10%; top: -10%; background: rgba(255,248,236,.22); }
+.lens.scanning .shine { animation: sweep 1.1s linear infinite; }
+@keyframes sweep { to { top: 100%; } }
+.drift { position: absolute; width: 18%; aspect-ratio: 3 / 4; border-radius: 7%; overflow: hidden; z-index: 1; will-change: transform, opacity; }
+.drift img { width: 100%; height: 100%; object-fit: cover; }
+.chip { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: .4em; font-size: .82em; font-weight: 700; color: var(--ink); background: var(--cream); padding: .35em .75em; border-radius: 99px; white-space: nowrap; opacity: 0; }
+.chip::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--honey); }
+.counter { position: absolute; left: 7%; right: 7%; bottom: 13%; z-index: 3; }
+.counter .n { font-size: 3.2em; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter .n small { font-size: .3em; font-weight: 500; opacity: .75; margin-left: .4em; letter-spacing: 0; }
+.counter .bar2 { height: 4px; border-radius: 4px; background: rgba(255,248,236,.18); margin-top: .8em; overflow: hidden; }
+.counter .bar2 i { display: block; height: 100%; width: 0; background: var(--pink); border-radius: 4px; }
+.counter p { font-size: .74em; opacity: .75; margin-top: .7em; display: flex; gap: .45em; align-items: center; }
+.counter p svg { width: 1em; height: 1em; flex: none; }
+
+/* Noticed screen */
+.s-found { background: var(--cream); color: var(--ink); padding: 15% 7% 0; }
+.s-found .hello { display: flex; align-items: center; gap: 4%; }
+.s-found .hello img { width: 22%; height: auto; }
+.s-found h3 { font-family: var(--serif); font-weight: 400; font-size: 1.55em; line-height: 1.15; }
+.s-found p { font-size: .82em; color: #5C5047; margin-top: 4%; line-height: 1.4; }
+.tags { display: flex; flex-wrap: wrap; gap: .45em; margin-top: 7%; }
+.tags span { font-size: .86em; font-weight: 700; padding: .5em .9em; border-radius: 99px; background: var(--ink); color: var(--cream); opacity: 0; transform: translateY(12px) scale(.9); }
+.tags span.you { background: var(--honey); color: var(--ink); }
+.found-count { position: absolute; left: 7%; right: 7%; bottom: 9%; background: var(--honey); color: var(--ink); border-radius: 99px; text-align: center; font-weight: 800; font-size: .95em; padding: .85em 0; opacity: 0; }
+
+/* Planning screen */
+.s-plan { background: #170F2C; }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .road { stroke: #33264F; stroke-width: 6; fill: none; stroke-linecap: round; }
+.map .road.small { stroke: #2A1F44; stroke-width: 3; }
+.map .park { fill: #1F3A2E; }
+.map .route { fill: none; stroke: var(--honey); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 12; }
+.pin { position: absolute; z-index: 3; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: .3em; opacity: 0; }
+.pin b { font-size: .78em; font-weight: 700; color: var(--ink); background: var(--cream); padding: .3em .7em; border-radius: 99px; white-space: nowrap; }
+.pin i { width: 1.05em; height: 1.05em; border-radius: 50%; background: var(--honey); border: .3em solid rgba(248,178,38,.35); background-clip: padding-box; }
+.s-plan .wait { position: absolute; left: 7%; right: 7%; bottom: 9%; z-index: 3; background: rgba(23,15,44,.88); border-radius: 1em; padding: .9em 1em; font-size: .78em; }
+.s-plan .wait .bar2 { height: 4px; border-radius: 4px; background: rgba(255,248,236,.18); margin-top: .7em; overflow: hidden; }
+.s-plan .wait .bar2 i { display: block; height: 100%; width: 0; background: var(--honey); }
+
+/* Night screen */
+.s-night { background: var(--cream); color: var(--ink); padding: 14% 0 0; }
+.s-night .top { display: flex; justify-content: space-between; align-items: center; padding: 0 6%; font-weight: 800; font-size: 1.02em; }
+.s-night .top span { font-size: .72em; font-weight: 700; background: #F1E6D1; padding: .35em .8em; border-radius: 99px; }
+.collage { position: relative; height: 31%; margin: 5% 0 0; }
+.collage figure { position: absolute; overflow: hidden; border-radius: 4%; opacity: 0; }
+.collage figure img { width: 100%; height: 100%; object-fit: cover; }
+.collage figure:nth-child(1) { left: 6%; top: 4%; width: 52%; height: 92%; }
+.collage figure:nth-child(2) { left: 56%; top: 0; width: 38%; height: 50%; }
+.collage figure:nth-child(3) { left: 60%; top: 52%; width: 36%; height: 46%; }
+.s-night .when { position: absolute; left: 8%; top: 76%; z-index: 2; color: var(--white); font-weight: 800; font-size: .78em; background: rgba(20,14,10,.55); padding: .2em .5em; border-radius: .4em; }
+.s-night h4 { font-family: var(--serif); font-weight: 400; font-size: 1.5em; line-height: 1.15; padding: 0 6%; margin-top: 5%; min-height: 2.4em; }
+.s-night h4 .caret { display: inline-block; width: .06em; height: 1em; background: var(--ink); vertical-align: -.12em; margin-left: .04em; animation: blink .9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.s-night .cost { padding: 0 6%; font-size: .78em; color: #6E6257; margin-top: 2%; opacity: 0; }
+.stops { list-style: none; padding: 0 6%; margin-top: 4%; }
+.stops li { display: grid; grid-template-columns: 4.6em 1fr; gap: .6em; align-items: center; padding: .55em 0; font-size: .86em; opacity: 0; transform: translateY(10px); }
+
+.stops time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.s-night .pick-it { position: absolute; left: 6%; right: 6%; bottom: 5%; background: var(--ink); color: var(--cream); border-radius: 99px; text-align: center; font-weight: 800; font-size: .92em; padding: .85em 0; opacity: 0; }
+.sample { font-size: 13px; color: rgba(255,248,236,.62); margin-top: 14px; text-align: center; }
+
+/* Chapters */
+.chapter { position: relative; }
+.how { display: grid; grid-template-columns: repeat(4, 1fr); }
+.how .field { min-height: 88svh; padding: 48px 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.how .field:nth-child(1) { background: var(--honey); color: var(--ink); }
+.how .field:nth-child(2) { background: var(--pink); color: var(--ink); }
+.how .field:nth-child(3) { background: var(--cream); color: var(--ink); }
+.how .field:nth-child(4) { background: var(--plum); color: var(--cream); }
+.how h2 { font-size: var(--s2); font-weight: 800; line-height: .95; letter-spacing: -.03em; font-variation-settings: "wdth" 85; min-height: 2.1em; }
+.how .shot { width: min(100%, 250px); align-self: center; border-radius: 26px; padding: 6px; background: #0B0716; transition: transform .25s var(--ease); }
+.how .field:hover .shot { transform: translateY(-6px); }
+.how .shot img { width: 100%; height: auto; border-radius: 20px; }
+.how p { font-size: var(--s3); font-weight: 700; line-height: 1.15; max-width: 14ch; }
+
+.about { background: var(--cream); color: var(--ink); padding: clamp(96px, 12vw, 200px) var(--m); }
+.about h2 { font-size: var(--s2); font-weight: 800; line-height: .95; letter-spacing: -.03em; font-variation-settings: "wdth" 85; margin-bottom: 36px; max-width: 14ch; }
+.about .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.about .cols { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 500; max-width: 40ch; }
+.about video { width: min(100%, 300px); justify-self: center; border-radius: 34px; background: #0B0716; padding: 7px; }
+.about .cols p + p { margin-top: .8em; }
+.about mark { color: var(--ink); padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: .12em; }
+.about mark.h { background: var(--honey); } .about mark.p { background: var(--pink); } .about mark.g { background: var(--gold); }
+.about .end { display: inline-block; margin-top: .8em; background: var(--ink); color: var(--cream); text-decoration: none; padding: 0 .2em; font-weight: 700; break-inside: avoid; transition: background-color .15s; }
+.about .end:hover { background: var(--plum); }
+
+.cta { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; position: relative; background: var(--pink); color: var(--ink); min-height: 62svh; text-decoration: none; padding: 32px var(--m) 2vw; overflow: hidden; transition: background-color .12s, color .12s; }
+.cta:hover, .cta:focus-visible { background: var(--ink); color: var(--pink); outline: none; }
+.cta .top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 6vw; }
+.cta .say { font-size: var(--s3); font-weight: 700; line-height: 1.25; max-width: 26ch; }
+.cta svg { width: 56px; height: 56px; flex: none; transition: transform .25s var(--ease); }
+.cta:hover svg { transform: translate(6px, -6px); }
+.cta .word { display: block; font-size: clamp(88px, 31.5vw, 640px); font-weight: 800; font-variation-settings: "wdth" 75; line-height: .78; letter-spacing: -.05em; white-space: nowrap; }
+
+footer { background: var(--night); padding: clamp(72px, 9vw, 140px) var(--m) 32px; }
+footer .name { width: 100%; max-width: 980px; height: auto; }
+footer .row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 72px; }
+footer .reach { grid-column: 1 / 7; list-style: none; display: grid; gap: 10px; }
+footer .reach a { font-size: clamp(24px, 2.4vw, 36px); font-weight: 700; color: var(--gold); text-decoration: none; }
+footer .reach a:hover { text-decoration: underline; text-underline-offset: 4px; }
+footer .reach span { display: block; font-size: var(--s5); color: rgba(255,248,236,.7); }
+footer .links { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; align-content: start; list-style: none; font-size: var(--s5); }
+footer .links a { text-decoration: none; opacity: .85; } footer .links a:hover { opacity: 1; text-decoration: underline; }
+footer .legal { display: flex; justify-content: space-between; gap: 16px; margin-top: 96px; font-size: 13px; color: rgba(255,248,236,.62); }
+footer .legal a { text-decoration: none; }
+footer .miso { width: 96px; height: auto; margin-top: 40px; }
+
+/* Entrances */
+.rise { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.rise.in { opacity: 1; transform: none; }
+.no-js .rise { opacity: 1; transform: none; }
+
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; grid-template-areas: "text" "demo" "pick"; row-gap: 48px; padding-top: 24px; }
+  .hero .pick { margin-top: 0; }
+  .demo { justify-self: start; }
+  .how { grid-template-columns: 1fr 1fr; }
 }
-.container { max-width: 600px; margin: 0 auto; }
-.mark-img { display: block; height: 56px; width: auto; margin-bottom: 12px; }
-.mark {
-    display: inline-block;
-    background: #F8B226;
-    color: #2B2118;
-    font-weight: 800;
-    font-size: 2.4rem;
-    letter-spacing: -0.02em;
-    padding: 4px 18px 6px;
-    border-radius: 14px;
-    margin-bottom: 12px;
+@media (max-width: 700px) {
+  .bar nav a:not(.btn) { display: none; }
+  .hero h1 { font-size: clamp(54px, 15vw, 88px); max-width: none; }
+  .hero .lede { font-size: 20px; }
+  .roll { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .demo { grid-template-columns: 1fr; justify-self: stretch; }
+  .steps { grid-auto-flow: column; grid-template-columns: repeat(4, auto); justify-content: space-between; order: 2; }
+  .steps button { font-size: 13px; padding: 6px 0; }
+  .steps button[aria-current="step"] { transform: none; }
+  .phone { --w: min(330px, 84vw); justify-self: center; }
+  .how { grid-template-columns: 1fr; }
+  .how .field { min-height: 64svh; }
+  .about .grid { grid-template-columns: 1fr; }
+  .about .cols { font-size: 19px; }
+  .cta { min-height: 46svh; }
+  .cta .word { font-size: 31.5vw; }
+  footer .row { grid-template-columns: 1fr; }
+  footer .reach, footer .links { grid-column: auto; }
+  footer .legal { flex-direction: column; }
 }
-h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
-.subtitle { font-size: 1.1rem; opacity: 0.65; margin-bottom: 36px; }
-.updated { font-size: 0.9rem; opacity: 0.55; margin-bottom: 32px; }
-h2 { font-size: 1.15rem; margin-top: 28px; margin-bottom: 8px; color: #8A5A00; }
-p { margin-bottom: 12px; }
-ul { margin: 0 0 12px 20px; }
-li { margin-bottom: 6px; }
-.features { list-style: none; margin: 0 0 36px; }
-.features li { padding: 6px 0 6px 24px; position: relative; }
-.features li::before { content: "\2022"; color: #F8B226; font-size: 1.4em; position: absolute; left: 0; top: 2px; }
-.support {
-    background: white;
-    border-radius: 16px;
-    padding: 28px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    margin-bottom: 24px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { opacity: 1; transform: none; transition: none; }
+  .lens.scanning .shine, .s-night h4 .caret { animation: none; }
+  * { transition-duration: 0s !important; }
 }
-.support h2 { margin-top: 0; }
-a { color: #8A5A00; text-decoration: underline; text-underline-offset: 2px; }
-.footer { margin-top: 40px; font-size: 0.85rem; opacity: 0.6; }
-.footer a { color: #2B2118; }
-.back { margin-top: 40px; }
-    </style>
+</style>
 </head>
-<body>
-    <div class="container">
-        <img class="mark-img" src="brand/lychee-wordmark-ink.png" alt="Lychee" width="139" height="56">
-        <h1>Date Planner</h1>
-        <p class="subtitle">Real date nights, planned from what you two already love</p>
+<body class="no-js">
+<script>document.body.classList.remove("no-js");</script>
 
-        <p>Lychee looks at your camera roll on your iPhone to learn what you two enjoy, then plans real date nights near you with Apple Intelligence. Plan and tweak as many nights as you like. Your photos never leave your phone.</p>
+<header class="bar">
+  <a href="/" aria-label="Lychee home"><img src="brand/lychee-wordmark-cream.png" alt="Lychee" width="99" height="40"></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#private">Privacy</a>
+    <a class="btn small" href="https://apps.apple.com/app/id6829358121">Download</a>
+  </nav>
+</header>
 
-        <ul class="features">
-            <li>Learns your tastes from your photos, on your iPhone</li>
-            <li>Planned nights with real places, times and a route</li>
-            <li>Tweak a plan: cheaper, earlier, a rain plan, or swap a stop</li>
-            <li>Save favorite spots and past dates</li>
-            <li>Needs an iPhone with Apple Intelligence (iPhone 15 Pro or newer) on iOS 27</li>
-        </ul>
-
-        <div class="support">
-            <h2>Support</h2>
-            <p>Have a question, a wrong venue to report, or a data request? Email us anytime.</p>
-            <p><a href="mailto:anh@withlychee.com">anh@withlychee.com</a></p>
-        </div>
-
-        <div class="footer">
-            <p><a href="privacy.html">Privacy Policy</a></p>
-            <p style="margin-top: 8px;">&copy; 2026 Pomegranate Planning, LLC</p>
-        </div>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="text">
+    <h1 id="title" class="rise">Date night, planned</h1>
+    <p class="lede rise">It looks at the photos you've already taken and plans a real night out near you, in about a minute.</p>
+    <div class="actions rise">
+      <a class="btn big" href="https://apps.apple.com/app/id6829358121"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg>Get it on the App Store</a>
+      <p class="note">Free for a week. For iPhone 15 Pro or newer with Apple Intelligence.</p>
     </div>
+  </div>
+  <div class="pick rise" id="try">
+      <h2>Try it with a camera roll</h2>
+      <p>Pick up to three photos, then watch lychee plan the night.</p>
+      <div class="roll" role="group" aria-label="Sample camera roll"></div>
+      <div class="go"><button type="button" class="btn line" id="replan">Plan this night</button><span class="count" id="picked" aria-live="polite"></span></div>
+  </div>
+
+  <div class="demo rise" role="group" aria-label="Lychee planning a sample night: it reads the photos, learns what you love, weighs real places, then shows the night">
+    <ol class="steps" aria-label="What lychee does">
+      <li><button type="button" data-go="scan" aria-current="step">Reads your photos</button></li>
+      <li><button type="button" data-go="found">Learns what you love</button></li>
+      <li><button type="button" data-go="plan">Weighs real places</button></li>
+      <li><button type="button" data-go="night">Plans the night</button></li>
+    </ol>
+    <div>
+      <div class="phone" data-ui aria-hidden="true">
+        <div class="island"></div>
+        <div class="screen s-scan on" id="sScan">
+          <header><img src="assets/miso-detective.png" alt="" width="346" height="332"><div><h3>Looking through your photos</h3><small>Reading your photos</small></div></header>
+          <div class="lens" id="lens"><div class="shine"></div></div>
+          <div id="drifts"></div>
+          <div class="counter"><div class="n"><span id="cnt">0</span><small>of 48 photos</small></div><div class="bar2"><i id="scanBar"></i></div><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Scanning on your iPhone. Photos stay here.</p></div>
+        </div>
+        <div class="screen s-found" id="sFound">
+          <div class="hello"><img src="assets/miso-heart.png" alt="" width="346" height="332"><h3>Here's what we noticed about you two</h3></div>
+          <p>Your photos are full of the places you keep going back to. Keep what fits.</p>
+          <div class="tags" id="tags"></div>
+          <div class="found-count" id="foundCount">Found 23 things about you two</div>
+        </div>
+        <div class="screen s-plan" id="sPlan">
+          <svg class="map" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice">
+            <rect width="360" height="780" fill="#170F2C"/>
+            <path class="park" d="M40 300 h120 v90 h-120z"/>
+            <path class="road small" d="M0 120 L360 160 M0 220 L360 250 M0 420 L360 440 M0 520 L360 560 M0 640 L360 660 M90 0 L70 780 M200 0 L220 780 M300 0 L310 780"/>
+            <path class="road" d="M0 360 L360 330 M150 0 L130 780 M0 600 L360 470"/>
+            <path class="route" id="route" d="M100 340 C 150 360, 190 420, 210 470 S 250 560, 290 600"/>
+          </svg>
+          <header><img src="assets/miso-map.png" alt="" width="344" height="335"><div><h3>Planning your night</h3><small>Checking what's on that night</small></div></header>
+          <div id="pins"></div>
+          <div class="wait">This takes about a minute. You can follow along on your Lock Screen.<div class="bar2"><i id="planBar"></i></div></div>
+        </div>
+        <div class="screen s-night" id="sNight">
+          <div class="top">Your Saturday night <span>Plan another</span></div>
+          <div class="collage" id="collage"><figure></figure><figure></figure><figure></figure><div class="when">Saturday at 4:15 PM</div></div>
+          <h4 id="nightTitle"></h4>
+          <p class="cost" id="cost"></p>
+          <ol class="stops" id="stops"></ol>
+          <div class="pick-it">Pick this night</div>
+        </div>
+      </div>
+      <p class="sample">A sample night in San Francisco</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter how" id="how" aria-labelledby="howTitle">
+  <div class="field rise"><h2 id="howTitle">Reads your photos</h2><div class="shot"><img src="assets/screens/01-scan.jpg" alt="Lychee's scan screen: photos drifting into the lens, 11 of 48 photos read" width="1100" height="2390" loading="lazy"></div><p>Right on your iPhone, in about a minute.</p></div>
+  <div class="field rise"><h2>Learns what you love</h2><div class="shot"><img src="assets/screens/02-results.jpg" alt="Here's what we noticed about you two: coffee, sushi, barbecue, markets and hiking, and the places you go most" width="1100" height="2390" loading="lazy"></div><p>Keep what fits, tap off what doesn't.</p></div>
+  <div class="field rise"><h2>Weighs real places</h2><div class="shot"><img src="assets/screens/04-planning.jpg" alt="Planning your night near Union Square on a live 3D map" width="1100" height="2390" loading="lazy"></div><p>Open tonight, near you, in an order that works.</p></div>
+  <div class="field rise"><h2>Plans the night</h2><div class="shot"><img src="assets/screens/06-night.jpg" alt="A planned night: Dolores Park, then tacos at La Taqueria at 5:45 PM" width="1100" height="2390" loading="lazy"></div><p>Swipe a stop to swap it. Plan as many as you like.</p></div>
+</section>
+
+<section class="about" id="private" aria-labelledby="privTitle">
+  <div class="grid">
+  <div class="cols rise">
+    <h2 id="privTitle">Your photos stay on your phone</h2>
+    <p><b>Lychee</b> reads your camera roll <mark class="h">on your iPhone</mark>, so your photos are never uploaded. What leaves your phone is only what it learned, like the tastes you choose to keep and the area you go out in, so it can find <mark class="p">real places open that night</mark>.</p>
+    <p>Then <mark class="g">Apple Intelligence</mark> plans the whole night: dinner you'll actually be excited about, something fun after, a sweet stop to end on, with times, routes and costs up front. Not feeling a stop? Swipe it for another, or ask for cheaper, earlier or a rain plan.</p>
+    <p>It works on <mark class="h">iPhone 15 Pro or newer</mark> on iOS 27 with Apple Intelligence on. Lychee Plus starts with <mark class="p">a free week</mark>, then $6.99 a month or $76.99 a year.</p>
+    <a class="end" href="mailto:anh@withlychee.com">Questions? Write to us.</a>
+  </div>
+  <video class="rise" src="assets/preview.mp4" poster="assets/preview-poster.jpg" muted loop playsinline autoplay preload="metadata" width="540" height="1170" aria-label="Lychee's App Store preview: from the camera roll to a planned night"></video>
+  </div>
+</section>
+
+<a class="cta" href="https://apps.apple.com/app/id6829358121">
+  <div class="top"><p class="say">Free for a week on the App Store. Your first night is about a minute away.</p><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36 L36 12 M16 12 H36 V32"/></svg></div>
+  <h2 class="word">Download</h2>
+</a>
+</main>
+
+<footer>
+  <img class="name rise" src="brand/lychee-wordmark-cream.png" alt="Lychee" width="962" height="388" loading="lazy">
+  <div class="row">
+    <ul class="reach">
+      <li><a href="mailto:anh@withlychee.com">anh@withlychee.com</a><span>Support, a wrong venue, or a data request</span></li>
+      <li><a href="https://apps.apple.com/app/id6829358121">Lychee on the App Store</a></li>
+    </ul>
+    <ul class="links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="privacy">Privacy policy</a></li>
+      <li><a href="#private">Your photos</a></li>
+      <li><a href="creators">Creator partnerships</a></li>
+    </ul>
+  </div>
+  <img class="miso" src="assets/miso-heart.png" alt="Miso, lychee's planner cat" width="346" height="332" loading="lazy">
+  <div class="legal"><span>© 2026 Pomegranate Planning, LLC. Lychee: Date Planner.</span><a href="#title">Back to top</a></div>
+</footer>
+
+<script>
+"use strict";
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The sample camera roll and the night each photo leads to (a sample night in San Francisco)
+  var ROLL = [
+    { id: "picnic-1", tag: "Picnics", slot: 1, time: "4:15 PM", stop: "Picnic at Dolores Park", short: "sunset at Dolores", cost: 15, x: 28, y: 46, pin: "Dolores Park" },
+    { id: "hike-1", tag: "Hiking", slot: 1, time: "4:30 PM", stop: "Sunset walk up Bernal Heights", short: "a Bernal Heights sunset", cost: 0, x: 62, y: 76, pin: "Bernal Heights" },
+    { id: "beach-1", tag: "Beach days", slot: 1, time: "4:45 PM", stop: "Golden hour at Ocean Beach", short: "golden hour at Ocean Beach", cost: 0, x: 18, y: 30, pin: "Ocean Beach" },
+    { id: "records-1", tag: "Records", slot: 2, time: "5:45 PM", stop: "Crate digging at Amoeba Music", short: "records", cost: 20, x: 44, y: 34, pin: "Amoeba" },
+    { id: "tacos-1", tag: "Tacos", slot: 3, time: "6:30 PM", stop: "Tacos at La Taqueria", short: "tacos", cost: 30, x: 58, y: 58, pin: "La Taqueria" },
+    { id: "ramen-1", tag: "Ramen", slot: 3, time: "6:45 PM", stop: "Ramen at Mensho Tokyo", short: "ramen", cost: 45, x: 70, y: 40, pin: "Mensho" },
+    { id: "icecream-1", tag: "Ice cream", slot: 4, time: "8:00 PM", stop: "A scoop at Bi-Rite Creamery", short: "a scoop", cost: 14, x: 40, y: 52, pin: "Bi-Rite" },
+    { id: "concert-1", tag: "Live music", slot: 5, time: "8:30 PM", stop: "A live set at The Chapel", short: "a show", cost: 40, x: 78, y: 62, pin: "The Chapel" }
+  ];
+  var picked = ["picnic-1", "tacos-1", "concert-1"];
+  var $ = function (id) { return document.getElementById(id); };
+  var byId = function (id) { return ROLL.filter(function (r) { return r.id === id; })[0]; };
+  var src = function (r) { return "assets/roll/" + r.id + ".jpg"; };
+
+  // Picker
+  var rollEl = document.querySelector(".roll");
+  ROLL.forEach(function (r) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", r.tag); b.dataset.id = r.id;
+    b.innerHTML = '<img src="' + src(r) + '" alt="" width="540" height="720" loading="lazy"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>';
+    b.addEventListener("click", function () {
+      var i = picked.indexOf(r.id);
+      if (i >= 0) picked.splice(i, 1); else { if (picked.length >= 3) picked.shift(); picked.push(r.id); }
+      syncPicker();
+    });
+    rollEl.appendChild(b);
+  });
+  function syncPicker() {
+    [].forEach.call(rollEl.children, function (b) { b.setAttribute("aria-pressed", String(picked.indexOf(b.dataset.id) >= 0)); });
+    $("picked").textContent = picked.length + " of 3 picked";
+    $("replan").disabled = picked.length === 0;
+  }
+  syncPicker();
+
+  // Night from the picks
+  function night() {
+    var stops = picked.map(byId).sort(function (a, b) { return a.slot - b.slot; });
+    var shorts = stops.map(function (s) { return s.short; });
+    var title = shorts.length === 1 ? shorts[0] + ", planned" : shorts.slice(0, -1).join(", ") + " and " + shorts[shorts.length - 1];
+    title = title.charAt(0).toUpperCase() + title.slice(1);
+    var cost = stops.reduce(function (n, s) { return n + s.cost; }, 0);
+    return { stops: stops, title: title, cost: cost };
+  }
+
+  // The stage
+  var screens = { scan: $("sScan"), found: $("sFound"), plan: $("sPlan"), night: $("sNight") };
+  var stepBtns = document.querySelectorAll(".steps button");
+  var run = 0;
+  function show(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].classList.toggle("on", k === name); });
+    stepBtns.forEach(function (b) { if (b.dataset.go === name) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  }
+  function wait(ms, id) { return new Promise(function (res, rej) { setTimeout(function () { id === run ? res() : rej("stale"); }, ms); }); }
+  function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: "forwards", easing: "cubic-bezier(.2,.8,.2,1)" }, opts)); }
+
+  // Phase 1: photos drift into the lens, each one tagged as it passes
+  var SPOTS = [[4, 19], [41, 18], [77, 20], [2, 40], [80, 38], [3, 63], [41, 66], [78, 63]];
+  async function scan(id) {
+    show("scan");
+    var box = $("drifts"); box.innerHTML = "";
+    var phone = document.querySelector(".phone"), lens = $("lens");
+    var order = picked.concat(ROLL.map(function (r) { return r.id; }).filter(function (x) { return picked.indexOf(x) < 0; })).slice(0, 8);
+    order = order.slice(3).concat(order.slice(0, 3)); // the picks are found last, so they land on the results
+    var els = order.map(function (rid, i) {
+      var d = document.createElement("div"); d.className = "drift";
+      d.style.left = SPOTS[i][0] + "%"; d.style.top = SPOTS[i][1] + "%";
+      d.innerHTML = '<img src="' + src(byId(rid)) + '" alt="">';
+      box.appendChild(d);
+      if (!reduce) anim(d, [{ transform: "translateY(18px) rotate(" + (i % 2 ? 8 : -8) + "deg) scale(.85)", opacity: 0 }, { transform: "rotate(" + (i % 2 ? 6 : -6) + "deg)", opacity: 1 }], { duration: 500, delay: i * 70 });
+      return { el: d, r: byId(rid) };
+    });
+    $("cnt").textContent = "0"; $("scanBar").style.width = "0%";
+    lens.classList.add("scanning");
+    await wait(reduce ? 50 : 700, id);
+    var pr = phone.getBoundingClientRect(), lr = lens.getBoundingClientRect();
+    var total = els.length, per = reduce ? 60 : 520;
+    for (var i = 0; i < total; i++) {
+      var e = els[i], er = e.el.getBoundingClientRect();
+      var dx = (lr.left + lr.width / 2) - (er.left + er.width / 2), dy = (lr.top + lr.height / 2) - (er.top + er.height / 2);
+      var s = Math.min(lr.width / er.width, lr.height / er.height) * 1.02;
+      e.el.style.zIndex = 3;
+      anim(e.el, [{ transform: "translate(0,0) rotate(" + (i % 2 ? 6 : -6) + "deg)" }, { transform: "translate(" + dx + "px," + dy + "px) rotate(0deg) scale(" + s + ")" }], { duration: per * 0.55 });
+      var chip = document.createElement("span"); chip.className = "chip"; chip.textContent = e.r.tag;
+      chip.style.left = (i % 2 ? 54 : 14) + "%"; chip.style.top = (i % 2 ? 62 : 33) + "%";
+      box.appendChild(chip);
+      setTimeout((function (c) { return function () { anim(c, [{ opacity: 0, transform: "translateY(8px) scale(.9)" }, { opacity: 1, transform: "none" }, { opacity: 1, transform: "none", offset: .8 }, { opacity: 0, transform: "translateY(-6px)" }], { duration: per * 1.5 }); }; })(chip), per * 0.4);
+      var to = Math.round(48 * (i + 1) / total), from = Math.round(48 * i / total);
+      (function (from, to) { var t0 = performance.now(); (function tick(t) { var k = Math.min(1, (t - t0) / per); $("cnt").textContent = String(Math.round(from + (to - from) * k)); if (k < 1 && id === run) requestAnimationFrame(tick); })(t0); })(from, to);
+      $("scanBar").style.transition = "width " + per + "ms linear"; $("scanBar").style.width = (100 * (i + 1) / total) + "%";
+      await wait(per * 0.6, id);
+      anim(e.el, [{ opacity: 1 }, { opacity: 0, transform: "translate(" + dx + "px," + dy + "px) scale(" + s * 0.6 + ")" }], { duration: per * 0.4 });
+      await wait(per * 0.4, id);
+    }
+    lens.classList.remove("scanning");
+    await wait(reduce ? 50 : 350, id);
+  }
+
+  // Phase 2: what it noticed
+  async function found(id) {
+    show("found");
+    var t = $("tags"); t.innerHTML = "";
+    var extra = ["Coffee", "Sushi", "Golden hour", "Markets", "Your dog"];
+    var list = picked.map(byId).map(function (r) { return [r.tag, true]; }).concat(ROLL.filter(function (r) { return picked.indexOf(r.id) < 0; }).slice(0, 3).map(function (r) { return [r.tag, false]; })).concat(extra.map(function (x) { return [x, false]; }));
+    list.forEach(function (p, i) {
+      var s = document.createElement("span"); s.textContent = p[0]; if (p[1]) s.className = "you"; t.appendChild(s);
+      anim(s, [{ opacity: 0, transform: "translateY(12px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 420, delay: reduce ? 0 : 250 + i * 90 });
+    });
+    anim($("foundCount"), [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 400, delay: reduce ? 0 : 1400 });
+    await wait(reduce ? 50 : 2900, id);
+  }
+
+  // Phase 3: pins drop and the route draws
+  async function plan(id) {
+    show("plan");
+    var n = night(), box = $("pins"); box.innerHTML = "";
+    var route = $("route"), pts = n.stops.map(function (s) { return [s.x * 3.6, s.y * 7.8]; });
+    if (pts.length > 1) {
+      var d = "M" + pts[0][0] + " " + pts[0][1];
+      for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i]; d += " Q " + ((a[0] + b[0]) / 2 + 30) + " " + ((a[1] + b[1]) / 2 - 20) + ", " + b[0] + " " + b[1]; }
+      route.setAttribute("d", d); route.style.display = "";
+      var len = route.getTotalLength();
+      route.style.strokeDasharray = len; route.style.strokeDashoffset = len;
+      anim(route, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: reduce ? 1 : 1800, delay: reduce ? 0 : 700, easing: "ease-in-out" });
+    } else route.style.display = "none";
+    n.stops.forEach(function (s, i) {
+      var p = document.createElement("div"); p.className = "pin"; p.style.left = s.x + "%"; p.style.top = s.y + "%";
+      p.innerHTML = "<b></b><i></i>"; p.querySelector("b").textContent = s.pin; box.appendChild(p);
+      anim(p, [{ opacity: 0, transform: "translate(-50%,-160%)" }, { opacity: 1, transform: "translate(-50%,-100%)" }], { duration: reduce ? 1 : 520, delay: reduce ? 0 : 300 + i * 600, easing: "cubic-bezier(.3,1.6,.5,1)" });
+    });
+    $("planBar").style.transition = "none"; $("planBar").style.width = "0%";
+    requestAnimationFrame(function () { $("planBar").style.transition = "width " + (reduce ? 0 : 3000) + "ms linear"; $("planBar").style.width = "100%"; });
+    await wait(reduce ? 50 : 3300, id);
+  }
+
+  // Phase 4: the night arrives, photos settle, the title writes itself
+  async function nightScreen(id) {
+    show("night");
+    var n = night();
+    var figs = $("collage").querySelectorAll("figure");
+    // The night's own photos first, then other photos from the roll so the collage is always full
+    var photos = n.stops.map(src).concat(ROLL.filter(function (r) { return picked.indexOf(r.id) < 0; }).map(src)).slice(0, 3);
+    figs.forEach(function (f, i) {
+      f.innerHTML = '<img src="' + photos[i] + '" alt="">';
+      anim(f, [{ opacity: 0, transform: "translateY(-30px) rotate(" + (i % 2 ? 7 : -6) + "deg) scale(1.08)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 700, delay: reduce ? 0 : i * 160, easing: "cubic-bezier(.3,1.3,.5,1)" });
+    });
+    var h = $("nightTitle"); h.textContent = "";
+    var stops = $("stops"); stops.innerHTML = "";
+    n.stops.forEach(function (s) { var li = document.createElement("li"); li.innerHTML = "<time></time><span></span>"; li.firstChild.textContent = s.time; li.lastChild.textContent = s.stop; stops.appendChild(li); });
+    $("cost").textContent = "About $" + Math.max(n.cost, 20) + " for two";
+    [$("cost"), document.querySelector(".pick-it")].forEach(function (e) { e.style.opacity = 0; });
+    await wait(reduce ? 10 : 700, id);
+    if (reduce) h.textContent = n.title;
+    else {
+      var caret = document.createElement("span"); caret.className = "caret";
+      for (var i = 1; i <= n.title.length; i++) { h.textContent = n.title.slice(0, i); h.appendChild(caret); await wait(34, id); }
+      await wait(300, id); caret.remove();
+    }
+    anim($("cost"), [{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 1 : 300 });
+    [].forEach.call(stops.children, function (li, i) { anim(li, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 420, delay: reduce ? 0 : 150 + i * 160 }); });
+    anim(document.querySelector(".pick-it"), [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 420, delay: reduce ? 0 : 700 });
+    await wait(reduce ? 10 : 4200, id);
+  }
+
+  var PHASES = { scan: scan, found: found, plan: plan, night: nightScreen };
+  var ORDER = ["scan", "found", "plan", "night"];
+  async function play(from) {
+    var id = ++run, start = Math.max(0, ORDER.indexOf(from || "scan"));
+    try {
+      if (reduce) { await nightScreen(id); return; }
+      while (id === run) {
+        for (var i = start; i < ORDER.length; i++) await PHASES[ORDER[i]](id);
+        start = 0;
+        await wait(800, id);
+      }
+    } catch (e) { /* a newer run took over */ }
+  }
+  stepBtns.forEach(function (b) { b.addEventListener("click", function () { play(b.dataset.go); }); });
+  $("replan").addEventListener("click", function () { play("scan"); document.querySelector(".demo").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
+
+  // Start when the stage is on screen; pause when it isn't
+  var started = false;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; play("scan"); } else if (!e.isIntersecting && started) { run++; started = false; } });
+  }, { threshold: 0.35 }).observe(document.querySelector(".phone"));
+
+  // Entrances: each part of a section rises in turn
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var sibs = [].slice.call(e.target.parentElement.querySelectorAll(":scope > .rise"));
+      setTimeout(function () { e.target.classList.add("in"); }, Math.max(0, sibs.indexOf(e.target)) * 80);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
