@@ -1,8 +1,8 @@
 // PostHog for withlychee.com: the same PostHog project as the app (Lychee, 772938), so website visits and the app
 // funnel live in one place. Every page loads this with its name: <script src="assets/analytics.js" data-page="home"></script>
 // - No cookies (localStorage only), Do Not Track respected, no IP kept (as the privacy policy says), anonymous events.
-// - The agreement page (data-page="creators") records only explicit events: no autocapture and no session recording,
-//   and the private signing token is cut out of every URL before anything is sent.
+// - The agreement page doesn't load this at all (its URL carries the private signing token). As a second guard, any
+//   signing token that still turns up (a referrer, a stored entry URL) is cut out of every property, however nested.
 // - Pages call lyTrack("event", {props}); on localhost it only logs to the console unless the URL has ?ph=1.
 (function () {
   "use strict";
@@ -12,8 +12,12 @@
   var live = /(^|\.)withlychee\.com$/.test(location.hostname) || /[?&]ph=1\b/.test(location.search);
 
   // The signing link's token never leaves the browser in analytics
-  function scrub(v) { return typeof v === "string" ? v.replace(/([?&]t=)[0-9a-fA-F]{32}/g, "$1redacted") : v; }
-  function scrubAll(obj) { if (obj) Object.keys(obj).forEach(function (k) { obj[k] = scrub(obj[k]); }); return obj; }
+  function scrub(v, depth) {
+    if (typeof v === "string") return v.replace(/([?&]t=)[0-9a-fA-F]{32}/g, "$1redacted");
+    if (v && typeof v === "object" && (depth || 0) < 6) Object.keys(v).forEach(function (k) { v[k] = scrub(v[k], (depth || 0) + 1); });
+    return v;
+  }
+  function scrubAll(obj) { return scrub(obj, 0); }
 
   var sent = {};
   window.lyTrack = function (event, props, once) {
