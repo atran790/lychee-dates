@@ -18,6 +18,23 @@
     };
     window.addEventListener("scroll", depth, { passive: true });
     window.addEventListener("load", depth);
+
+    // Reading progress bar and the "In this story" list follow the reader.
+    var bar = document.querySelector(".progress span");
+    var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var follow = function () {
+      if (body && bar) {
+        var r = body.getBoundingClientRect();
+        bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight))) + ")";
+      }
+      var on = -1;
+      heads.forEach(function (h, n) { if (h && h.getBoundingClientRect().top < 140) on = n; });
+      links.forEach(function (a, n) { a.classList.toggle("on", n === on); });
+    };
+    window.addEventListener("scroll", follow, { passive: true });
+    window.addEventListener("resize", follow);
+    follow();
   } else {
     track("blog_index_viewed", {}, true);
   }
