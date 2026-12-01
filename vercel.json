@@ -1,3 +1,35 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/blog/idk-you-pick",
+      "destination": "/blog/decide-what-to-do-on-date-night",
+      "permanent": true
+    },
+    {
+      "source": "/blog/your-camera-roll-knows-your-next-date",
+      "destination": "/blog/decide-what-to-do-on-date-night",
+      "permanent": true
+    },
+    {
+      "source": "/blog/three-stop-date-night",
+      "destination": "/blog/how-to-plan-a-date",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-lychee-plans-a-date-night",
+      "destination": "/blog/how-to-plan-a-date",
+      "permanent": true
+    },
+    {
+      "source": "/blog/date-night-on-a-budget",
+      "destination": "/blog/date-night-at-home",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rainy-night-date-ideas",
+      "destination": "/blog/date-night-at-home",
+      "permanent": true
+    }
+  ]
 }
