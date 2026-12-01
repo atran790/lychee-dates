@@ -47,9 +47,11 @@ body {
 
 /* The contract: a quiet paper sheet with a ticket-stub edge */
 .sheet { position: relative; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 30px 26px 26px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
-.sheet::before, .sheet::after { content: ""; position: absolute; top: 132px; width: 26px; height: 26px; border-radius: 50%; background: var(--night); }
-.sheet::before { left: -13px; } .sheet::after { right: -13px; }
-.head { padding-bottom: 20px; margin-bottom: 22px; border-bottom: 2px dashed var(--rule); min-height: 118px; }
+.sheet { --pad: 26px; }
+.head { position: relative; padding-bottom: 20px; margin-bottom: 22px; border-bottom: 2px dashed var(--rule); }
+/* Ticket-stub notches, centered on the dashed line */
+.head::before, .head::after { content: ""; position: absolute; bottom: -14px; width: 26px; height: 26px; border-radius: 50%; background: var(--night); }
+.head::before { left: calc(-1 * var(--pad) - 13px); } .head::after { right: calc(-1 * var(--pad) - 13px); }
 .head h2 { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
 .meta { color: var(--muted); font-size: 15px; margin-top: 6px; }
 .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; font-size: 15px; line-height: 1.45; }
@@ -103,13 +105,13 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,246,227,.55); }
 [hidden] { display: none !important; }
 
-@media (max-width: 420px) { .parties { grid-template-columns: 1fr; } .sheet { padding: 26px 18px 22px; } .sticker { display: none; } .seal { width: 92px; height: 92px; font-size: 15px; } }
+@media (max-width: 420px) { .parties { grid-template-columns: 1fr; } .sheet { padding: 26px 18px 22px; --pad: 18px; } .sticker { display: none; } .seal { width: 92px; height: 92px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } button { transition: none; } }
 @media print {
   html, body { background: #fff !important; color: #000; padding: 0; }
   .bar, .invite .perks, .sticker, button, footer, .notice { display: none !important; }
   .invite h1 { color: #000; font-size: 32pt; } .invite h1 .x, .invite h1 .brandword { color: #000; } .invite p { color: #333; }
-  .sheet { box-shadow: none; border: 1px solid #999; } .sheet::before, .sheet::after { display: none; }
+  .sheet { box-shadow: none; border: 1px solid #999; } .head::before, .head::after { display: none; }
   .seal { animation: none; }
 }
 </style>
