@@ -138,6 +138,7 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
   .fullhead span { display: none; }
 }
 </style>
+<script src="assets/analytics.js" data-page="creators"></script>
 </head>
 <body>
 <div class="wrap">
@@ -272,7 +273,8 @@ el("today").textContent = new Date().toLocaleDateString("en-US", { month: "long"
   el(id).addEventListener("input", function () { el("submit").disabled = !valid(); el("sigline").textContent = el("name").value.trim(); });
   el(id).addEventListener("change", function () { el("submit").disabled = !valid(); });
 });
-el("save").addEventListener("click", function () { window.print(); });
+el("save").addEventListener("click", function () { window.print(); if (window.lyTrack) lyTrack("agreement_copy_saved", {}); });
+el("kitLink").addEventListener("click", function () { if (window.lyTrack) lyTrack("kit_link_clicked", { hasCode: /code=/.test(el("kitLink").href) }); });
 el("form").addEventListener("submit", function (e) {
   e.preventDefault();
   if (!valid()) return;
@@ -281,7 +283,8 @@ el("form").addEventListener("submit", function (e) {
     t: token, name: el("name").value, paypal: el("paypal").value, agree: el("agree").checked, version: version }) })
     .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
     .then(function (res) {
-      if (res.status === 200) { showSigned(Object.assign({ signedName: res.body.name }, res.body), true); return; }
+      if (res.status === 200) { showSigned(Object.assign({ signedName: res.body.name }, res.body), true); if (window.lyTrack) lyTrack("agreement_signed", { version: res.body.version }); return; }
+      if (window.lyTrack) lyTrack("agreement_sign_failed", { error: (res.body && res.body.error) || "status " + res.status });
       var why = { name: "Check your name.", paypal: "Check your PayPal email.", agree: "Tick the box to agree.",
         signed: "This agreement is already signed.", version: "This page is out of date. Reload it and sign again.", link: "This link isn't valid." }[res.body.error];
       el("error").textContent = why || "That didn't go through. Try again, or email renee@withlychee.com.";
@@ -292,15 +295,16 @@ el("form").addEventListener("submit", function (e) {
 fetch(API + (token ? "?t=" + encodeURIComponent(token) : ""))
   .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
   .then(function (res) {
-    if (res.status !== 200) { el("meta").textContent = ""; notice("This signing link isn't valid. Email renee@withlychee.com for a new one."); return; }
+    if (res.status !== 200) { el("meta").textContent = ""; notice("This signing link isn't valid. Email renee@withlychee.com for a new one."); if (window.lyTrack) lyTrack("agreement_viewed", { state: "invalid" }); return; }
     var b = res.body; version = b.version; creatorName = b.name; creatorCode = b.code || null;
     el("meta").textContent = "Version " + b.version;
     if (b.summary) renderSummary(b.summary);
     el("doc").innerHTML = render(b.terms);
     if (b.name) el("who").textContent = b.name;
-    if (!token) return;
+    if (!token) { if (window.lyTrack) lyTrack("agreement_viewed", { state: "no_link", version: b.version }); return; }
     el("parties").hidden = false;
     el("parties").innerHTML = "<div><b>Pomegranate Planning, LLC</b>makers of lychee</div><div><b>" + esc(b.name || "You") + "</b>" + esc(b.handle) + "</div>";
+    if (window.lyTrack) lyTrack("agreement_viewed", { state: b.signedAt ? "signed" : "unsigned", version: b.version });
     if (b.signedAt) { showSigned({ name: b.name, signedName: b.signedName, signedAt: b.signedAt, version: b.version, code: b.code }, false); return; }
     el("sign").hidden = false;
   })

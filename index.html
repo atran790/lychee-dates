@@ -307,6 +307,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   * { transition-duration: 0s !important; }
 }
 </style>
+<script src="assets/analytics.js" data-page="home"></script>
 </head>
 <body class="no-js">
 <script>document.body.classList.remove("no-js");</script>
@@ -316,17 +317,17 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   <nav aria-label="Main">
     <a href="#how">How it works</a>
     <a href="#private">Privacy</a>
-    <a class="btn small" href="https://apps.apple.com/app/id6829358121">Get started for free</a>
+    <a class="btn small" data-where="nav" href="https://apps.apple.com/app/id6829358121">Get started for free</a>
   </nav>
 </header>
 
 <main>
-<section class="hero" aria-labelledby="title">
+<section class="hero" aria-labelledby="title" data-section="hero">
   <div class="text">
     <h1 id="title" class="rise">“idk, you&nbsp;pick.”</h1>
     <p class="lede rise">Never again. Lychee reads the photos you've already taken and plans your next date night near you, in about a minute.</p>
     <div class="actions rise">
-      <a class="btn big" href="https://apps.apple.com/app/id6829358121"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg>Get started for free</a>
+      <a class="btn big" data-where="hero" href="https://apps.apple.com/app/id6829358121"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg>Get started for free</a>
       <p class="note">For iPhone 15 Pro or newer with Apple Intelligence.</p>
     </div>
   </div>
@@ -408,35 +409,35 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   </div>
 </section>
 
-<section class="chapter how" id="how" aria-labelledby="howTitle">
+<section class="chapter how" id="how" aria-labelledby="howTitle" data-section="how_it_works">
   <div class="field rise"><h2 id="howTitle">Reads your photos</h2><div class="shot"><img src="assets/screens/01-scan.jpg" alt="Lychee's scan screen: photos drifting into the lens, 11 of 48 photos read" width="1100" height="2390" loading="lazy"></div><p>Right on your iPhone, in about a minute.</p></div>
   <div class="field rise"><h2>Learns what you love</h2><div class="shot"><img src="assets/screens/02-results.jpg" alt="Here's what we noticed about you two: coffee, sushi, barbecue, markets and hiking, and the places you go most" width="1100" height="2390" loading="lazy"></div><p>Keep what fits, tap off what doesn't.</p></div>
   <div class="field rise"><h2>Weighs real places</h2><div class="shot"><img src="assets/screens/04-planning.jpg" alt="Planning your night near Union Square on a live 3D map" width="1100" height="2390" loading="lazy"></div><p>Open that night, near you, in an order that works.</p></div>
   <div class="field rise"><h2>Plans the night</h2><div class="shot"><img src="assets/screens/06-night.jpg" alt="A planned night: Dolores Park, then tacos at La Taqueria at 5:45 PM" width="1100" height="2390" loading="lazy"></div><p>Swipe a stop to swap it. Plan as many as you like.</p></div>
 </section>
 
-<section class="about" id="private" aria-labelledby="privTitle">
+<section class="about" id="private" aria-labelledby="privTitle" data-section="privacy">
   <h2 id="privTitle" class="rise">Your photos never leave your phone</h2>
   <div class="cols rise">
     <p><b>Lychee</b> reads your camera roll <mark class="h">on your iPhone</mark>, so your photos are never uploaded. Only what it learned leaves your phone, like the tastes you keep and the area you go out in, so it can find <mark class="p">real places open that night</mark>.</p>
     <p>Then <mark class="g">Apple Intelligence</mark> plans the whole night: dinner you'll actually be excited about, something fun after, a sweet stop to end on, with times, routes and costs up front. Not feeling a stop? Swipe it for another.</p>
     <p>It works on <mark class="h">iPhone 15 Pro or newer</mark> on iOS 27 with Apple Intelligence on.</p>
-    <p><a class="end" href="#contact" data-mail>Questions? Write to us.</a></p>
+    <p><a class="end" href="#contact" data-mail data-where="privacy_section">Questions? Write to us.</a></p>
   </div>
 </section>
 
-<a class="cta" href="https://apps.apple.com/app/id6829358121">
+<a class="cta" data-where="cta_band" data-section="cta" href="https://apps.apple.com/app/id6829358121">
   <div class="top"><p class="say">Your first night is about a minute away.</p><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36 L36 12 M16 12 H36 V32"/></svg></div>
   <h2 class="word">Get started for free</h2>
 </a>
 </main>
 
-<footer>
+<footer data-section="footer">
   <img class="name rise" src="brand/lychee-wordmark-cream.png" alt="Lychee" width="962" height="388" loading="lazy">
   <div class="row">
     <ul class="reach">
-      <li id="contact"><a class="contact" href="#contact" data-mail>Contact us</a><span>Support, a wrong venue, or a data request</span></li>
-      <li><a href="https://apps.apple.com/app/id6829358121">Get started for free</a></li>
+      <li id="contact"><a class="contact" href="#contact" data-mail data-where="footer">Contact us</a><span>Support, a wrong venue, or a data request</span></li>
+      <li><a data-where="footer" href="https://apps.apple.com/app/id6829358121">Get started for free</a></li>
     </ul>
     <ul class="links">
       <li><a href="#how">How it works</a></li>
@@ -483,6 +484,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
       var i = picked.indexOf(r.id);
       if (i >= 0) picked.splice(i, 1); else { if (picked.length >= 3) picked.shift(); picked.push(r.id); }
       syncPicker();
+      if (window.lyTrack) lyTrack("roll_photo_toggled", { photo: r.tag, picked: picked.indexOf(r.id) >= 0, count: picked.length });
     });
     rollEl.appendChild(b);
   });
@@ -517,6 +519,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   var run = 0;
   function show(name) {
     Object.keys(screens).forEach(function (k) { screens[k].classList.toggle("on", k === name); });
+    if (window.lyTrack) lyTrack("demo_screen", { screen: name }, name);
     stepBtns.forEach(function (b) { if (b.dataset.go === STEP_OF[name]) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
   }
   function wait(ms, id) { return new Promise(function (res, rej) { setTimeout(function () { id === run ? res() : rej("stale"); }, reduce ? 0 : ms); }); }
@@ -642,6 +645,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
     }
     screens.night.querySelectorAll(".rise2").forEach(function (e) { e.style.opacity = ""; });
     riseIn(screens.night, 170);
+    if (window.lyTrack) lyTrack("demo_completed", { picks: picked.join(","), title: n.title }, true);
     await wait(4400, id);
   }
 
@@ -658,9 +662,10 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
       }
     } catch (e) { /* a newer run took over */ }
   }
-  stepBtns.forEach(function (b) { b.addEventListener("click", function () { play(b.dataset.go); }); });
+  stepBtns.forEach(function (b) { b.addEventListener("click", function () { play(b.dataset.go); if (window.lyTrack) lyTrack("demo_step_clicked", { step: b.dataset.go }); }); });
   $("replan").addEventListener("click", function () {
     play("scan");
+    if (window.lyTrack) lyTrack("replan_clicked", { picks: picked.join(","), count: picked.length });
     var phone = document.querySelector(".phone").getBoundingClientRect();
     if (phone.top < 0 || phone.bottom > innerHeight) document.querySelector(".phone").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   });
@@ -668,7 +673,7 @@ footer .miso { width: 96px; height: auto; margin-top: 40px; }
   // Play while the phone is on screen; stop when it isn't
   var started = false;
   new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; play("scan"); } else if (!e.isIntersecting && started) { run++; started = false; } });
+    es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; play("scan"); if (window.lyTrack) lyTrack("demo_started", {}, true); } else if (!e.isIntersecting && started) { run++; started = false; } });
   }, { threshold: 0.3 }).observe(document.querySelector(".phone"));
 
   // Contact: the address is put together here, so it never sits in the page for scrapers to collect

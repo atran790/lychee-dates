@@ -108,6 +108,7 @@ footer p { color: var(--soft); font-size: 16px; }
   .grid.logos { grid-template-columns: 1fr; }
 }
 </style>
+<script src="assets/analytics.js" data-page="kit"></script>
 </head>
 <body>
 <header><img src="brand/lychee-wordmark-cream.png" alt="Lychee" width="99" height="40"></header>
@@ -125,7 +126,7 @@ footer p { color: var(--soft); font-size: 16px; }
   <p class="say" id="noCode" style="margin-top:28px">Your code and bio link are in your email from Renee.</p>
 </div>
 
-<section aria-labelledby="what">
+<section aria-labelledby="what" data-section="what">
   <h2 id="what">What lychee does</h2>
   <p class="say">lychee looks at the memories in your camera roll, learns what you two love, and plans your next date night with real places near you, in about a minute.</p>
   <ul class="facts" aria-label="Facts to get right">
@@ -137,7 +138,7 @@ footer p { color: var(--soft); font-size: 16px; }
   </ul>
 </section>
 
-<section aria-labelledby="ways">
+<section aria-labelledby="ways" data-section="ways">
   <h2 id="ways">Ways to show the app</h2>
   <p class="say">Mix and match, whatever fits your style.</p>
   <div class="ways">
@@ -162,7 +163,7 @@ footer p { color: var(--soft); font-size: 16px; }
   </div>
 </section>
 
-<section aria-labelledby="ideas">
+<section aria-labelledby="ideas" data-section="ideas">
   <h2 id="ideas">Video ideas</h2>
   <p class="say">Just starting points. Make them yours.</p>
   <ol class="ideas">
@@ -174,7 +175,7 @@ footer p { color: var(--soft); font-size: 16px; }
   </ol>
 </section>
 
-<section id="downloads" aria-labelledby="dl">
+<section id="downloads" aria-labelledby="dl" data-section="downloads">
   <h2 id="dl">Downloads</h2>
   <p class="how">On iPhone: tap Download, then open the file from the downloads arrow in Safari and tap Share, then Save Video or Save Image, so TikTok can find it in your Photos.</p>
 
@@ -210,7 +211,7 @@ footer p { color: var(--soft); font-size: 16px; }
 </main>
 
 <footer>
-  <a class="btn light" href="#contact" data-mail>Questions? Contact Renee</a>
+  <a class="btn light" href="#contact" data-mail data-where="kit_footer">Questions? Contact Renee</a>
   <p>© 2026 Pomegranate Planning, LLC. Lychee: Date Planner.</p>
 </footer>
 
@@ -227,6 +228,7 @@ footer p { color: var(--soft); font-size: 16px; }
     document.getElementById("codeText").textContent = code;
     document.getElementById("copy").addEventListener("click", function () {
       var done = function () { document.getElementById("copied").textContent = "Copied"; };
+      if (window.lyTrack) lyTrack("bio_link_copied", { code: code });
       if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { prompt("Copy your bio link", link); });
       else prompt("Copy your bio link", link);
     });
@@ -251,6 +253,19 @@ footer p { color: var(--soft); font-size: 16px; }
     t.appendChild(img);
     var a = document.createElement("a"); a.className = "btn honey dl"; a.href = img.src; a.setAttribute("download", ""); a.textContent = "Download";
     d.appendChild(t); d.appendChild(a); mEl.appendChild(d);
+  });
+
+  // What creators use: page view (with or without their code), downloads and which videos they play
+  if (window.lyTrack) lyTrack("kit_viewed", { hasCode: !!code, code: code || null }, true);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[download]");
+    if (!a || !window.lyTrack) return;
+    var href = a.getAttribute("href") || "", file = href.split("/").pop();
+    var kind = /\.mp4$/.test(file) ? "video" : href.indexOf("/screens/") >= 0 ? "screen" : href.indexOf("/miso/") >= 0 ? "sticker" : href.indexOf("brand/") === 0 ? "logo" : "other";
+    lyTrack("kit_download", { file: file, kind: kind });
+  });
+  document.querySelectorAll("video").forEach(function (v) {
+    v.addEventListener("play", function () { if (window.lyTrack) lyTrack("kit_video_played", { video: (v.getAttribute("src") || "").split("/").pop() }, v.getAttribute("src")); });
   });
 
   // Contact: the address is put together here, so it never sits in the page for scrapers
