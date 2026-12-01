@@ -1,0 +1,7 @@
+# withlychee.com: everything public may be crawled, including by AI search and assistant crawlers
+# (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, Google-Extended). The creator pages
+# (/creators, /kit) stay crawlable so search engines can see their noindex tags.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.withlychee.com/sitemap.xml
