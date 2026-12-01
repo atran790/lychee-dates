@@ -113,6 +113,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .record { grid-column: 1 / -1; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
 .record div { margin-bottom: 3px; }
 .done .ghost { grid-column: 1 / -1; }
+.kit { grid-column: 1 / -1; background: var(--ink); color: var(--paper); border-radius: 18px; padding: 20px; display: grid; gap: 6px; }
+.kit b { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.01em; }
+.kit p { margin: 0 0 8px; font-size: 16px; color: rgba(255,246,227,.85); }
+.kitbtn { display: block; text-align: center; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 19px; padding: 15px; border-radius: 14px; background: var(--honey); color: var(--ink); box-shadow: 0 4px 0 #000; transition: transform .08s, box-shadow .08s; }
+.kitbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
 
 .notice { background: rgba(255,246,227,.1); border: 1.5px solid rgba(255,246,227,.3); border-radius: 16px; padding: 16px 18px; margin-bottom: 20px; font-family: var(--display); font-weight: 500; }
 footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,246,227,.55); }
@@ -122,7 +127,7 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } button { transition: none; } }
 @media print {
   html, body { background: #fff !important; color: #000; padding: 0; }
-  .bar, .invite .perks, .sticker, button, footer, .notice { display: none !important; }
+  .bar, .invite .perks, .sticker, button, footer, .notice, .kit { display: none !important; }
   .invite h1 { color: #000; font-size: 32pt; } .invite h1 .x { color: #000; } .invite h1 .logoword { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .invite p { color: #333; }
   .sheet { box-shadow: none; border: 1px solid #999; } .head::before, .head::after { display: none; }
   .seal { animation: none; }
@@ -191,6 +196,11 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
       <div class="seal" id="seal" aria-hidden="true"><div>Signed<small id="sealDate"></small></div></div>
       <div class="signed-sig"><div class="sigline" id="doneSig"></div><div class="siglabel"><span>Signature</span><span id="doneDay"></span></div></div>
       <div class="record" id="record"></div>
+      <div class="kit" id="kit">
+        <b>Next: your creator kit</b>
+        <p>App recordings, screenshots, the logo, Miso stickers and video ideas, all in one place.</p>
+        <a class="kitbtn" href="kit">Open your creator kit</a>
+      </div>
       <button type="button" class="ghost" id="save">Save a copy</button>
     </section>
   </article>
