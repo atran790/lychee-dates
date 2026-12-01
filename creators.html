@@ -59,8 +59,19 @@ body {
 .parties div { border-left: 3px solid var(--honey); padding-left: 10px; }
 .parties div:last-child { border-color: var(--pink); }
 .parties b { display: block; font-family: var(--display); font-weight: 700; font-size: 16px; }
+.sect { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
+.tldr { margin-bottom: 28px; }
+.tldr ul { list-style: none; margin: 0; }
+.tldr li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; padding: 11px 0; border-bottom: 1.5px dashed var(--rule); font-family: var(--display); font-weight: 500; font-size: 17px; line-height: 1.4; }
+.tldr li:last-child { border-bottom: 0; }
+.tldr .ic { font-size: 22px; line-height: 1.1; }
+.tldr .note { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.fullhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.fullhead span { font-size: 14px; color: var(--muted); }
+.scrollbox { max-height: 420px; overflow-y: auto; background: #fff; border: 2px solid var(--rule); border-radius: 16px; padding: 18px 18px 8px; font-size: 15.5px; line-height: 1.6; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.scrollbox:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
 .doc { counter-reset: clause; }
-.doc h3 { counter-increment: clause; font-family: var(--display); font-weight: 700; font-size: 19px; margin: 26px 0 8px; display: flex; gap: 10px; align-items: baseline; }
+.doc h3 { counter-increment: clause; font-family: var(--display); font-weight: 700; font-size: 17px; margin: 22px 0 8px; display: flex; gap: 10px; align-items: baseline; }
 .doc h3::before { content: counter(clause); flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 13px; }
 .doc p { margin-bottom: 12px; }
 .doc ul { margin: 0 0 12px 20px; }
@@ -115,6 +126,8 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
   .invite h1 { color: #000; font-size: 32pt; } .invite h1 .x { color: #000; } .invite h1 .logoword { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .invite p { color: #333; }
   .sheet { box-shadow: none; border: 1px solid #999; } .head::before, .head::after { display: none; }
   .seal { animation: none; }
+  .scrollbox { max-height: none; overflow: visible; border: 0; padding: 0; }
+  .fullhead span { display: none; }
 }
 </style>
 </head>
@@ -137,7 +150,16 @@ footer { margin-top: 28px; text-align: center; font-size: 13px; color: rgba(255,
       <div class="parties" id="parties" hidden></div>
     </div>
 
-    <div class="doc" id="doc" aria-live="polite"></div>
+    <section class="tldr" id="tldr" hidden>
+      <h3 class="sect">The short version</h3>
+      <ul id="summary"></ul>
+      <p class="note">This summary is here to help. The full agreement below is what you're signing.</p>
+    </section>
+
+    <section class="full">
+      <div class="fullhead"><h3 class="sect">The full agreement</h3><span id="scrollhint">Scroll to read it all</span></div>
+      <div class="doc scrollbox" id="doc" tabindex="0" role="region" aria-label="Full agreement" aria-live="polite"></div>
+    </section>
 
     <section class="sign" id="sign" hidden>
       <span class="sticker" aria-hidden="true">Sign here</span>
@@ -196,6 +218,19 @@ function render(text) {
   });
   return html + (list ? "</ul>" : "");
 }
+// The short version: "- " bullets, each starting with an emoji that becomes its icon
+function renderSummary(text) {
+  var ul = el("summary"); ul.innerHTML = "";
+  text.split("\n").forEach(function (line) {
+    if (line.indexOf("- ") !== 0) return;
+    var m = line.slice(2).match(/^(\p{Extended_Pictographic}\uFE0F?)\s+(.*)$/u);
+    var li = document.createElement("li"), ic = document.createElement("span"), tx = document.createElement("span");
+    ic.className = "ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = m ? m[1] : "";
+    tx.innerHTML = inline(m ? m[2] : line.slice(2));
+    li.appendChild(ic); li.appendChild(tx); ul.appendChild(li);
+  });
+  el("tldr").hidden = !ul.children.length;
+}
 function when(iso) { return new Date(iso).toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" }); }
 function day(iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
 function notice(text) { el("notice").textContent = text; el("notice").hidden = false; }
@@ -242,7 +277,8 @@ fetch(API + (token ? "?t=" + encodeURIComponent(token) : ""))
   .then(function (res) {
     if (res.status !== 200) { el("meta").textContent = ""; notice("This signing link isn't valid. Email renee@withlychee.com for a new one."); return; }
     var b = res.body; version = b.version; creatorName = b.name;
-    el("meta").textContent = "Version " + b.version + ", effective December 1, 2026";
+    el("meta").textContent = "Version " + b.version;
+    if (b.summary) renderSummary(b.summary);
     el("doc").innerHTML = render(b.terms);
     if (b.name) el("who").textContent = b.name;
     if (!token) { notice("Your personal signing link comes by email from renee@withlychee.com."); return; }
