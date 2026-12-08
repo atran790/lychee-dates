@@ -3,5 +3,7 @@
 # (/creators, /kit) stay crawlable so search engines can see their noindex tags.
 User-agent: *
 Allow: /
+# /m/ holds unlisted media for scheduled social posts
+Disallow: /m/
 
 Sitemap: https://www.withlychee.com/sitemap.xml
